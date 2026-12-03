@@ -6,7 +6,7 @@ import "./globals.css";
 const geist = Geist({ subsets: ["latin"] });
 
 const description =
-  "I'm Faizi Fifita, an AI engineer in Portland, Oregon. Apps and tools I've built: /job, Quill, Verses, and an audiobook generator.";
+  "I'm Faizi Fifita, an AI engineer in Portland, Oregon. Apps and tools I've built: Micro Fit, Verses, Bahá'í Daily Trivia, Bahá'í Apps, Quill, and /job.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://faizififita.com"),

@@ -28,29 +28,20 @@ type Project = {
 
 const projects: Project[] = [
   {
-    name: "Quill",
-    description: (
-      <>
-        Quill is a minimal Markdown editor that combines my favorite parts of{" "}
-        <a href="https://ia.net/writer">iA Writer</a> and <a href="https://obsidian.md">Obsidian</a> plus some of my own
-        thoughtful conveniences. Everything you write is a plain Markdown file in a folder you choose.
-      </>
-    ),
+    name: "Micro Fit",
+    description:
+      "An iPhone app for tiny workouts all day long. One exercise at a time, a few reps whenever you have a minute, and it adjusts as you get stronger. No equipment, no accounts, no ads.",
     action: {
-      label: "Download for Mac",
-      href: quillDownload,
-      kind: "download",
-      note: "macOS 13 or later",
+      label: "View on the App Store",
+      href: "https://apps.apple.com/app/id6842168719",
+      kind: "external",
     },
-    also: { label: "App Store", href: quillAppStore, kind: "external" },
-    release: quillRelease,
-    page: "/quill",
-    icon: "/quill/icon.webp",
+    icon: "/microfit/icon.webp",
     media: {
-      src: "/quill/mac-filetree.webp",
-      alt: "Quill on the Mac with an Obsidian journal open: nested folders in the sidebar, each with a count of what it holds.",
-      width: 1600,
-      height: 1135,
+      src: "/microfit/main.webp",
+      alt: "Micro Fit on iPhone: a wheel of exercises, each with an orange icon button, with 10 push-ups in the middle above the Complete button and the day's points.",
+      width: 736,
+      height: 1600,
     },
   },
   {
@@ -67,23 +58,6 @@ const projects: Project[] = [
     media: {
       src: "/verses/prayer.webp",
       alt: "A prayer in Verses on iPhone, with the words already hidden shown lighter, above the Hide and Recite buttons.",
-      width: 736,
-      height: 1600,
-    },
-  },
-  {
-    name: "Micro Fit",
-    description:
-      "An iPhone app for tiny workouts all day long. One exercise at a time, a few reps whenever you have a minute, and it adjusts as you get stronger. No equipment, no accounts, no ads.",
-    action: {
-      label: "View on the App Store",
-      href: "https://apps.apple.com/app/id6842168719",
-      kind: "external",
-    },
-    icon: "/microfit/icon.webp",
-    media: {
-      src: "/microfit/main.webp",
-      alt: "Micro Fit on iPhone: a wheel of exercises with 10 push-ups in the middle, above the Complete button and the day's points.",
       width: 736,
       height: 1600,
     },
@@ -115,6 +89,32 @@ const projects: Project[] = [
     },
   },
   {
+    name: "Quill",
+    description: (
+      <>
+        Quill is a minimal Markdown editor that combines my favorite parts of{" "}
+        <a href="https://ia.net/writer">iA Writer</a> and <a href="https://obsidian.md">Obsidian</a> plus some of my own
+        thoughtful conveniences. Everything you write is a plain Markdown file in a folder you choose.
+      </>
+    ),
+    action: {
+      label: "Download for Mac",
+      href: quillDownload,
+      kind: "download",
+      note: "macOS 13 or later",
+    },
+    also: { label: "App Store", href: quillAppStore, kind: "external" },
+    release: quillRelease,
+    page: "/quill",
+    icon: "/quill/icon.webp",
+    media: {
+      src: "/quill/mac-filetree.webp",
+      alt: "Quill on the Mac with an Obsidian journal open: nested folders in the sidebar, each with a count of what it holds.",
+      width: 1600,
+      height: 1135,
+    },
+  },
+  {
     name: "/job",
     description:
       "A free, open-source job search and networking tool that runs on Claude Code and Next JS. It finds leads, their email addresses, and helps you draft cold emails.",
@@ -126,22 +126,6 @@ const projects: Project[] = [
       alt: "The /job dashboard: a feed of companies found in the news, each with why it matches one of your projects.",
       width: 1600,
       height: 1440,
-    },
-  },
-  {
-    name: "Audiobook generator",
-    description:
-      "An AI generated audiobook studio. Put in your your text and get an audiobook in minutes. Every character has their own voice, and you can add new voices with 10 seconds of audio.",
-    action: {
-      label: "View on GitHub",
-      href: "https://github.com/FayZ676/audiobook-generator",
-      kind: "github",
-    },
-    media: {
-      src: "/projects/audiobook.webp",
-      alt: "The audiobook generator generating narration for a chapter, with each line of dialogue assigned to a character's voice.",
-      width: 1600,
-      height: 1197,
     },
   },
 ];
