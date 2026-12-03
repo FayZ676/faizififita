@@ -72,6 +72,23 @@ const projects: Project[] = [
     },
   },
   {
+    name: "Micro Fit",
+    description:
+      "An iPhone app for tiny workouts all day long. One exercise at a time, a few reps whenever you have a minute, and it adjusts as you get stronger. No equipment, no accounts, no ads.",
+    action: {
+      label: "View on the App Store",
+      href: "https://apps.apple.com/app/id6842168719",
+      kind: "external",
+    },
+    icon: "/microfit/icon.webp",
+    media: {
+      src: "/microfit/main.webp",
+      alt: "Micro Fit on iPhone: a wheel of exercises with 10 push-ups in the middle, above the Complete button and the day's points.",
+      width: 736,
+      height: 1600,
+    },
+  },
+  {
     name: "Bahá'í Daily Trivia",
     description:
       "A daily Bahá'í trivia game. Five new questions every day, from easy to hard, and everyone gets the same ones. Every question cites its source in the Bahá'í Reference Library.",
