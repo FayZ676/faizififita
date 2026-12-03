@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { latestRelease } from "./release";
 import { ReleaseNote } from "./release-note";
 import { DownloadIcon, ExternalIcon, GitHubIcon, MailIcon } from "./icons";
@@ -24,11 +24,14 @@ type Project = {
   // A page of its own that the name and screenshot link to
   page?: string;
   media: { src: string; alt: string; width: number; height: number };
+  // The project's own color, light and dark: its card's buttons, links and focus rings take it when you point at them
+  accent: { light: string; dark: string };
 };
 
 const projects: Project[] = [
   {
     name: "Micro Fit",
+    accent: { light: "#ff5a36", dark: "#ff5a36" },
     description:
       "An iPhone app for tiny workouts all day long. One exercise at a time, a few reps whenever you have a minute, and it adjusts as you get stronger. No equipment, no accounts, no ads.",
     action: {
@@ -46,6 +49,7 @@ const projects: Project[] = [
   },
   {
     name: "Verses",
+    accent: { light: "#2f6e5b", dark: "#c89a5a" },
     description:
       "An iPhone and iPad app for memorizing Bahá'í prayers by hiding the words you know and saying them out loud.",
     action: {
@@ -64,6 +68,7 @@ const projects: Project[] = [
   },
   {
     name: "Bahá'í Daily Trivia",
+    accent: { light: "#6f63d6", dark: "#a99cff" },
     description:
       "A daily Bahá'í trivia game. Five new questions every day, from easy to hard, and everyone gets the same ones. Every question cites its source in the Bahá'í Reference Library.",
     action: { label: "Play today's questions", href: triviaUrl, kind: "external" },
@@ -78,6 +83,7 @@ const projects: Project[] = [
   },
   {
     name: "Bahá'í Apps",
+    accent: { light: "#0068d6", dark: "#52a8ff" },
     description:
       "A directory of apps made by Bahá'ís, for prayer, study, the calendar, and more. Search by topic and language, share an idea for an app someone should build, or add your own.",
     action: { label: "Browse the apps", href: "https://www.bahaiapps.com", kind: "external" },
@@ -90,6 +96,7 @@ const projects: Project[] = [
   },
   {
     name: "Quill",
+    accent: { light: "#f26a2b", dark: "#f26a2b" },
     description: (
       <>
         Quill is a minimal Markdown editor that combines my favorite parts of{" "}
@@ -116,6 +123,7 @@ const projects: Project[] = [
   },
   {
     name: "/job",
+    accent: { light: "#e27042", dark: "#e27042" },
     description:
       "A free, open-source job search and networking tool that runs on Claude Code and Next JS. It finds leads, their email addresses, and helps you draft cold emails.",
     action: { label: "View on GitHub", href: "https://github.com/slashjob/job", kind: "github" },
@@ -195,7 +203,12 @@ export default async function Home() {
 
         <h2 className="section-title">Projects</h2>
         {projects.map((project, i) => (
-          <article key={project.name} id={slug(project.name)} className="project">
+          <article
+            key={project.name}
+            id={slug(project.name)}
+            className="project"
+            style={{ "--accent-light": project.accent.light, "--accent-dark": project.accent.dark } as CSSProperties}
+          >
             {project.page ? (
               <a className="plate" href={project.page} aria-label={`More about ${project.name}`}>
                 <Media media={project.media} />

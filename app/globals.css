@@ -1,6 +1,6 @@
 /* Neutral and monochrome: the primary action is solid ink, everything else is hairlines and gray.
    The orange behind Faizi's profile photo is a small accent, only where you're pointing: hovered links,
-   focus rings, selected text */
+   focus rings, selected text. Each project card swaps in its own project's color */
 :root {
   color-scheme: light dark;
   --paper: #ffffff;
@@ -250,6 +250,24 @@ h1 span {
 }
 
 /* Projects */
+
+/* Each project brings its own accent, in place of the site's, for the touches inside its card */
+.project {
+  --accent: var(--accent-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  .project {
+    --accent: var(--accent-dark);
+  }
+}
+
+/* Pointing at a project's main button fills it with the project's color */
+.project .button:not(.secondary):hover {
+  opacity: 1;
+  border-color: var(--accent);
+  background: var(--accent);
+}
 
 .project {
   display: grid;
