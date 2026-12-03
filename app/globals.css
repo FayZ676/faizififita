@@ -1,6 +1,6 @@
 /* Neutral and monochrome: the primary action is solid ink, everything else is hairlines and gray.
    The orange behind Faizi's profile photo is a small accent, only where you're pointing: hovered links,
-   focus rings, selected text. Each project card swaps in its own project's color */
+   focus rings, selected text. Each project card swaps in its own project's color, and fills its buttons with it */
 :root {
   color-scheme: light dark;
   --paper: #ffffff;
@@ -262,9 +262,8 @@ h1 span {
   }
 }
 
-/* Pointing at a project's main button fills it with the project's color */
-.project .button:not(.secondary):hover {
-  opacity: 1;
+/* A project's buttons are filled with the project's color */
+.project .button:not(.secondary) {
   border-color: var(--accent);
   background: var(--accent);
 }

@@ -24,7 +24,7 @@ type Project = {
   // A page of its own that the name and screenshot link to
   page?: string;
   media: { src: string; alt: string; width: number; height: number };
-  // The project's own color, light and dark: its card's buttons, links and focus rings take it when you point at them
+  // The project's own color, light and dark: it fills its card's buttons, and links and focus rings there take it when you point at them
   accent: { light: string; dark: string };
 };
 
