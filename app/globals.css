@@ -1,4 +1,5 @@
-/* Neutral and monochrome: the primary action is solid ink, everything else is hairlines and gray */
+/* Neutral grounds with Verses' one accent: pine on light, gilt on dark, for actions and highlights.
+   Gold is for delight only, and used rarely */
 :root {
   color-scheme: light dark;
   --paper: #ffffff;
@@ -7,8 +8,10 @@
   --quiet: #6e6e73;
   --line: rgb(0 0 0 / 0.08);
   --line-strong: rgb(0 0 0 / 0.16);
-  --on-ink: #ffffff;
   --glass: rgb(255 255 255 / 0.8);
+  --accent: #2f6e5b;
+  --on-accent: #ffffff;
+  --gold: #b9863f;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,8 +22,10 @@
     --quiet: #8e8e93;
     --line: rgb(255 255 255 / 0.1);
     --line-strong: rgb(255 255 255 / 0.2);
-    --on-ink: #000000;
     --glass: rgb(0 0 0 / 0.75);
+    --accent: #c89a5a;
+    --on-accent: #000000;
+    --gold: #f0ce8a;
   }
 }
 
@@ -28,6 +33,11 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+/* The one touch of gold: selected text */
+::selection {
+  background: color-mix(in srgb, var(--gold) 35%, transparent);
 }
 
 body {
@@ -73,12 +83,12 @@ a {
 }
 
 a:hover {
-  text-decoration-color: currentColor;
+  text-decoration-color: var(--accent);
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -217,10 +227,10 @@ h1 span {
   gap: 8px;
   height: 44px;
   padding: 0 20px;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--accent);
   border-radius: 12px;
-  background: var(--ink);
-  color: var(--on-ink);
+  background: var(--accent);
+  color: var(--on-accent);
   font-size: 0.9375rem;
   font-weight: 500;
   text-decoration: none;
@@ -238,7 +248,7 @@ h1 span {
 
 .button.secondary:hover {
   opacity: 1;
-  border-color: var(--ink);
+  border-color: var(--accent);
 }
 
 /* Projects */
@@ -332,6 +342,7 @@ a.plate:hover img {
 .anchor:hover::after,
 .anchor:focus-visible::after {
   opacity: 1;
+  color: var(--accent);
 }
 
 .details > p {
@@ -393,7 +404,7 @@ a.plate:hover img {
   padding: 10px;
   border-radius: 12px;
   background: var(--plate);
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .features h3 {
@@ -577,7 +588,7 @@ a.plate:hover img {
 
 .gallery-dots button[aria-current="true"]::after {
   width: 16px;
-  background: var(--ink);
+  background: var(--accent);
 }
 
 /* Blog: a list of posts, then each post as a column of prose at a reading width */
@@ -649,7 +660,7 @@ a.plate:hover img {
 /* Faizi's own words, set apart from the telling */
 .post > blockquote {
   padding-left: 20px;
-  border-left: 2px solid var(--ink);
+  border-left: 2px solid var(--accent);
   font-size: 1.125rem;
   line-height: 1.5;
 }
