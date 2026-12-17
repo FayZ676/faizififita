@@ -14,9 +14,10 @@ type Project = {
   name: string;
   description: ReactNode;
   // "download" saves a file, "github" opens the repo, "external" opens another site
-  action: Link & { kind: "download" | "github" | "external"; note?: string };
+  // Left out until there's somewhere to send people, like an app still in App Review
+  action?: Link & { kind: "download" | "github" | "external"; note?: string };
   // Another way to get it, shown beside the first, just as prominent
-  also?: Project["action"];
+  also?: NonNullable<Project["action"]>;
   // A GitHub repo and release download whose version and size join the note
   release?: { repo: string; asset: string };
   // The app's icon, shown beside its name
@@ -43,6 +44,19 @@ const projects: Project[] = [
     media: {
       src: "/microfit/main.webp",
       alt: "Micro Fit on iPhone: a wheel of exercises, each with an orange icon button, with 10 push-ups in the middle above the Complete button and the day's points.",
+      width: 736,
+      height: 1600,
+    },
+  },
+  {
+    name: "Unreel",
+    accent: { light: "#1c1e22", dark: "#f5f0e6" },
+    description:
+      "An iPhone app for Instagram and YouTube without the endless scroll. See posts from people you follow and videos from channels you subscribe to, with no Reels, Shorts, ads or strangers, and a daily limit you set. Free, with no account.",
+    icon: "/unreel/icon.webp",
+    media: {
+      src: "/unreel/main.webp",
+      alt: "Unreel's Instagram settings on iPhone: block the Instagram app, a 30-minute daily limit, and switches to hide people you don't follow, Reels, videos and ads.",
       width: 736,
       height: 1600,
     },
@@ -152,7 +166,7 @@ function Media({ media }: { media: Project["media"] }) {
   );
 }
 
-function ActionButton({ action }: { action: Project["action"] }) {
+function ActionButton({ action }: { action: NonNullable<Project["action"]> }) {
   return (
     <a className="button" href={action.href}>
       {action.kind === "download" && <DownloadIcon className="icon" />}
@@ -231,14 +245,16 @@ export default async function Home() {
                 </a>
               </h3>
               <p>{project.description}</p>
-              <div className="actions">
-                <ActionButton action={project.action} />
-                {project.also && <ActionButton action={project.also} />}
-              </div>
+              {project.action && (
+                <div className="actions">
+                  <ActionButton action={project.action} />
+                  {project.also && <ActionButton action={project.also} />}
+                </div>
+              )}
               {project.release ? (
-                <ReleaseNote {...project.release} note={project.action.note ?? ""} initial={releases[i] ?? null} />
+                <ReleaseNote {...project.release} note={project.action?.note ?? ""} initial={releases[i] ?? null} />
               ) : (
-                project.action.note && <p className="note">{project.action.note}</p>
+                project.action?.note && <p className="note">{project.action.note}</p>
               )}
             </div>
           </article>
