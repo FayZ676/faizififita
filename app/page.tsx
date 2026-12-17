@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { latestRelease } from "./release";
 import { ReleaseNote } from "./release-note";
-import { DownloadIcon, ExternalIcon, GitHubIcon, MailIcon } from "./icons";
+import { ChevronRightIcon, DownloadIcon, ExternalIcon, GitHubIcon, MailIcon } from "./icons";
 import { quillAppStore, quillDownload, quillRelease } from "./quill/release";
 import { triviaUrl } from "./trivia/release";
 import { versesAppStore } from "./verses/release";
@@ -248,10 +248,16 @@ export default async function Home() {
                 </a>
               </h3>
               <p>{project.description}</p>
-              {project.action && (
+              {(project.action || project.page) && (
                 <div className="actions">
-                  <ActionButton action={project.action} />
+                  {project.action && <ActionButton action={project.action} />}
                   {project.also && <ActionButton action={project.also} />}
+                  {project.page && (
+                    <a className="button secondary" href={project.page}>
+                      More about {project.name}
+                      <ChevronRightIcon className="icon" />
+                    </a>
+                  )}
                 </div>
               )}
               {project.release ? (

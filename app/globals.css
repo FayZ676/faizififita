@@ -349,9 +349,10 @@ a.plate:hover img {
   transition: opacity 150ms ease;
 }
 
-/* A name that links to the project's own page shows an arrow instead */
+/* A name that links to the project's own page shows an arrow instead, always, so you can tell it's a link */
 .anchor.page::after {
   content: "→";
+  opacity: 1;
 }
 
 .anchor:hover::after,
