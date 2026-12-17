@@ -11,7 +11,7 @@ export default function Image() {
     icon: "unreel-icon.png",
     shot: "unreel-settings.png",
     name: "Unreel",
-    tagline: "Social media, minus the scroll.",
+    tagline: "Social media without ads, AI or algorithms.",
     platforms: "App for iPhone",
   });
 }

@@ -35,7 +35,7 @@ const projects: Project[] = [
     name: "Unreel",
     accent: { light: "#1c1e22", dark: "#f5f0e6" },
     description:
-      "An iPhone app for Instagram and YouTube without the endless scroll. See posts from people you follow and videos from channels you subscribe to, with no Reels, Shorts, ads or strangers, and a daily limit you set. Free, with no account.",
+      "Social media without ads, AI or algorithms. Instagram and YouTube with no Reels, no Shorts and no strangers: just the people you follow, and a daily limit you set. Free, on iPhone.",
     page: "/unreel",
     icon: "/unreel/icon.webp",
     media: {
