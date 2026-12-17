@@ -5,6 +5,7 @@ import { DownloadIcon, ExternalIcon, GitHubIcon, MailIcon } from "./icons";
 import { quillAppStore, quillDownload, quillRelease } from "./quill/release";
 import { triviaUrl } from "./trivia/release";
 import { versesAppStore } from "./verses/release";
+import { microFitAppStore } from "./microfit/release";
 import { ContactLink } from "./contact";
 import { Footer, Nav } from "./site";
 
@@ -31,32 +32,34 @@ type Project = {
 
 const projects: Project[] = [
   {
+    name: "Unreel",
+    accent: { light: "#1c1e22", dark: "#f5f0e6" },
+    description:
+      "An iPhone app for Instagram and YouTube without the endless scroll. See posts from people you follow and videos from channels you subscribe to, with no Reels, Shorts, ads or strangers, and a daily limit you set. Free, with no account.",
+    page: "/unreel",
+    icon: "/unreel/icon.webp",
+    media: {
+      src: "/unreel/main.webp",
+      alt: "Unreel's Instagram settings on iPhone: block the Instagram app, a 30-minute daily limit, and switches to hide people you don't follow, Reels, videos and ads.",
+      width: 736,
+      height: 1600,
+    },
+  },
+  {
     name: "Micro Fit",
     accent: { light: "#ff5a36", dark: "#ff5a36" },
     description:
       "An iPhone app for tiny workouts all day long. One exercise at a time, a few reps whenever you have a minute, and it adjusts as you get stronger. No equipment, no accounts, no ads.",
     action: {
       label: "View on the App Store",
-      href: "https://apps.apple.com/app/id6842168719",
+      href: microFitAppStore,
       kind: "external",
     },
+    page: "/microfit",
     icon: "/microfit/icon.webp",
     media: {
-      src: "/microfit/main.webp",
-      alt: "Micro Fit on iPhone: a wheel of exercises, each with an orange icon button, with 10 push-ups in the middle above the Complete button and the day's points.",
-      width: 736,
-      height: 1600,
-    },
-  },
-  {
-    name: "Unreel",
-    accent: { light: "#1c1e22", dark: "#f5f0e6" },
-    description:
-      "An iPhone app for Instagram and YouTube without the endless scroll. See posts from people you follow and videos from channels you subscribe to, with no Reels, Shorts, ads or strangers, and a daily limit you set. Free, with no account.",
-    icon: "/unreel/icon.webp",
-    media: {
-      src: "/unreel/main.webp",
-      alt: "Unreel's Instagram settings on iPhone: block the Instagram app, a 30-minute daily limit, and switches to hide people you don't follow, Reels, videos and ads.",
+      src: "/microfit/today.webp",
+      alt: "Micro Fit on iPhone: a wheel of exercises with a 20-second wall sit in the middle, the day's 58 points in the corner, and the Complete button.",
       width: 736,
       height: 1600,
     },
