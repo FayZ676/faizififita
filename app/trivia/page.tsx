@@ -14,13 +14,13 @@ import { Features, Intro, ProductPage, Showcase, ShowcaseText, type Feature } fr
 import { triviaUrl } from "./release";
 
 const description =
-  "Bahá'í Daily Trivia is a daily trivia game: five new questions every day, from easy to hard, each citing its source in the Bahá'í Reference Library.";
+  "Learn the Faith, five questions a day. Every answer in Bahá'í Daily Trivia links to the passage in the Bahá'í Reference Library it comes from.";
 
 export const metadata: Metadata = {
-  title: "Bahá'í Daily Trivia — five new questions every day",
+  title: "Bahá'í Daily Trivia — learn the Faith, five questions a day",
   description,
   openGraph: {
-    title: "Bahá'í Daily Trivia — five new questions every day",
+    title: "Bahá'í Daily Trivia — learn the Faith, five questions a day",
     description,
     url: "/trivia",
     siteName: "Faizi Fifita",
@@ -99,11 +99,12 @@ const shots: Shot[] = [
 export default function TriviaPage() {
   return (
     <ProductPage>
-      <Intro icon="/trivia/icon.svg" name="Bahá'í Daily Trivia" tagline="Five new questions every day.">
+      <Intro icon="/trivia/icon.svg" name="Bahá'í Daily Trivia" tagline="Learn the Faith, five questions a day.">
         <p className="bio">
-          A daily Bahá'í trivia game. Every day brings five new questions, from easy to hard, and everyone gets the
-          same ones. Every question is drawn from a passage in the Bahá'í Reference Library, and links you to it once
-          you've answered.
+          Five questions a day, from easy to hard. Every answer links to the passage it comes from, so you can read it
+          for yourself.
+        </p>
+        <p className="bio">Everyone gets the same five. No account, nothing to install.
         </p>
       </Intro>
 

@@ -4,7 +4,7 @@ import { Gallery, type Shot } from "../gallery";
 import { Features, Intro, ProductPage, Showcase, ShowcaseText, type Feature } from "../product";
 
 const description =
-  "Social media without ads, AI or algorithms. Unreel is Instagram and YouTube on iPhone with no Reels, no Shorts and no strangers: just the people you follow.";
+  "Social media without ads, AI or algorithms. Unreel works with Instagram and YouTube on iPhone, and you choose what it hides.";
 
 export const metadata: Metadata = {
   title: "Unreel — social media without ads, AI or algorithms",
@@ -22,12 +22,12 @@ const features: Feature[] = [
   {
     title: "No ads. No AI.",
     icon: BanIcon,
-    text: "Sponsored posts and the ads in your feeds, gone. So are the posts Instagram labels as made with AI.",
+    text: "Hide sponsored posts and the ads in your feeds, and posts labeled as made with AI.",
   },
   {
     title: "No Reels. No Shorts.",
     icon: EyeOffIcon,
-    text: "Nothing to swipe through forever. On Instagram you can hide every video, not just Reels.",
+    text: "Nothing to swipe through forever. Or hide every video, not just the short ones.",
   },
   {
     title: "No algorithms. No strangers.",
@@ -42,7 +42,7 @@ const features: Feature[] = [
   {
     title: "The real app, blocked",
     icon: ShieldBanIcon,
-    text: "Block Instagram's or YouTube's own app with Screen Time. Open it, and you land in Unreel instead.",
+    text: "Block the app itself with Screen Time. Open it, and you land in Unreel instead.",
   },
   {
     title: "No account. No tracking.",
@@ -56,7 +56,7 @@ const moreFeatures = [
   "No thumbnails or comments, if you like",
   "Grayscale, so it's less eye-catching",
   "Your time today on each app",
-  "Your Instagram messages, still there",
+  "Your messages, still there",
   "Back to Unreel in one tap",
   "All free",
 ];
@@ -88,16 +88,25 @@ export default function UnreelPage() {
       <Intro icon="/unreel/icon.webp" name="Unreel" tagline="Social media without ads, AI or algorithms.">
         <p className="bio">No Reels. No Shorts. No ads. No AI. No strangers.</p>
         <p className="bio">
-          Unreel is Instagram and YouTube with everything built to keep you scrolling taken out. What's left is what
-          you came for: the people you follow, the channels you subscribe to, and your messages. Then a daily limit
-          you set, and it closes.
+          Unreel works with Instagram and YouTube. You choose what it hides, and what's left is what you came for: the
+          people you follow, the channels you subscribe to, and your messages. Then a daily limit you set, and it
+          closes.
         </p>
       </Intro>
 
       <Features features={features} more={moreFeatures} />
 
       <Showcase title="iPhone" icon={PhoneIcon}>
-        <ShowcaseText>Coming soon to the App Store. Free. No account.</ShowcaseText>
+        <ShowcaseText
+          actions={
+            <p className="note">
+              Unreel is not affiliated with, endorsed by or sponsored by Instagram, Meta, YouTube or Google. You sign in
+              to your own accounts on their websites, inside Unreel.
+            </p>
+          }
+        >
+          Coming soon to the App Store. Free. No account.
+        </ShowcaseText>
         <Gallery shots={shots} label="Unreel on iPhone" className="stage devices" />
       </Showcase>
     </ProductPage>

@@ -11,7 +11,7 @@ export default function Image() {
     icon: "microfit-icon.png",
     shot: "microfit-today.png",
     name: "Micro Fit",
-    tagline: "Tiny workouts, all day long.",
+    tagline: "Get fit in minutes. No gym required.",
     platforms: "Fitness app for iPhone",
   });
 }

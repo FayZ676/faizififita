@@ -19,12 +19,12 @@ import { ReleaseNote } from "../release-note";
 import { quillAppStore, quillDownload, quillRelease, quillSource } from "./release";
 
 const description =
-  "Quill is a minimal Markdown editor for the Mac, iPhone and iPad, with focus mode, typewriter scrolling and a terminal for Claude Code or Codex.";
+  "Write without distractions, in files you own. Quill is a Markdown editor for the Mac, iPhone and iPad, and every note is a plain file in a folder you choose.";
 
 export const metadata: Metadata = {
-  title: "Quill — a quiet place to write",
+  title: "Quill — write without distractions, in files you own",
   description,
-  openGraph: { title: "Quill — a quiet place to write", description, url: "/quill", siteName: "Faizi Fifita", type: "website" },
+  openGraph: { title: "Quill — write without distractions, in files you own", description, url: "/quill", siteName: "Faizi Fifita", type: "website" },
 };
 
 // The standouts, each with a line of its own
@@ -132,11 +132,14 @@ export default async function QuillPage() {
 
   return (
     <ProductPage>
-      <Intro icon="/quill/icon.webp" name="Quill" tagline="A quiet place to write.">
+      <Intro icon="/quill/icon.webp" name="Quill" tagline="Write without distractions, in files you own.">
         <p className="bio">
-          Quill is a minimal Markdown editor that combines my favorite parts of{" "}
-          <a href="https://ia.net/writer">iA Writer</a> and <a href="https://obsidian.md">Obsidian</a> plus some of
-          my own thoughtful conveniences. Everything you write is a plain Markdown file in a folder you choose.
+          Just the page and your words. Everything else dims or gets out of the way.
+        </p>
+        <p className="bio">
+          Every note is a plain Markdown file in a folder you choose, so nothing is locked in Quill. The focus of{" "}
+          <a href="https://ia.net/writer">iA Writer</a>, the links of <a href="https://obsidian.md">Obsidian</a>, and a
+          terminal for Claude Code.
         </p>
       </Intro>
 

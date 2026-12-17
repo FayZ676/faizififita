@@ -11,7 +11,7 @@ export default function Image() {
     icon: "quill-icon.png",
     shot: "iphone-focus.png",
     name: "Quill",
-    tagline: "A quiet place to write.",
+    tagline: "Write without distractions, in files you own.",
     platforms: "Markdown editor for Mac, iPhone and iPad",
   });
 }

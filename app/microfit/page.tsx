@@ -14,13 +14,13 @@ import { Features, Intro, ProductPage, Showcase, ShowcaseText, type Feature } fr
 import { microFitAppStore } from "./release";
 
 const description =
-  "Micro Fit is an iPhone app for tiny workouts all day long: one exercise at a time, a few reps whenever you have a minute, and it adjusts as you get stronger.";
+  "Get fit in minutes. No gym required. Micro Fit gives you one exercise whenever you have a minute, and it gets harder as you get stronger.";
 
 export const metadata: Metadata = {
-  title: "Micro Fit — tiny workouts, all day long",
+  title: "Micro Fit — get fit in minutes, no gym required",
   description,
   openGraph: {
-    title: "Micro Fit — tiny workouts, all day long",
+    title: "Micro Fit — get fit in minutes, no gym required",
     description,
     url: "/microfit",
     siteName: "Faizi Fifita",
@@ -106,12 +106,12 @@ const shots: Shot[] = [
 export default function MicroFitPage() {
   return (
     <ProductPage>
-      <Intro icon="/microfit/icon.webp" name="Micro Fit" tagline="Tiny workouts, all day long.">
+      <Intro icon="/microfit/icon.webp" name="Micro Fit" tagline="Get fit in minutes. No gym required.">
         <p className="bio">
-          Micro Fit is a workout you can do in a minute. It shows you one exercise at a time, a few reps whenever you
-          have a minute, and it gets a little harder as you get stronger.
+          One exercise whenever you have a minute: ten push-ups, fifteen squats, a thirty-second plank. Tell it how it
+          felt and the next one gets harder or easier. A few minutes, spread through the day.
         </p>
-        <p className="bio">No equipment, no accounts, no ads.</p>
+        <p className="bio">No equipment. No sign-up. No ads.</p>
       </Intro>
 
       <Features features={features} more={moreFeatures} />

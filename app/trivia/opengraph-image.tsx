@@ -12,7 +12,7 @@ export default function Image() {
     shot: "trivia-answered.png",
     desktop: true,
     name: "Trivia",
-    tagline: "Five new questions every day.",
+    tagline: "Learn the Faith, five questions a day.",
     platforms: "A daily Bahá'í trivia game",
   });
 }

@@ -35,7 +35,7 @@ const projects: Project[] = [
     name: "Unreel",
     accent: { light: "#1c1e22", dark: "#f5f0e6" },
     description:
-      "Social media without ads, AI or algorithms. Instagram and YouTube with no Reels, no Shorts and no strangers: just the people you follow, and a daily limit you set. Free, on iPhone.",
+      "Social media without ads, AI or algorithms. Works with Instagram and YouTube: you choose what to hide, from short videos to people you don't follow, and set a daily limit. Free, on iPhone.",
     page: "/unreel",
     icon: "/unreel/icon.webp",
     media: {
@@ -49,7 +49,7 @@ const projects: Project[] = [
     name: "Micro Fit",
     accent: { light: "#ff5a36", dark: "#ff5a36" },
     description:
-      "An iPhone app for tiny workouts all day long. One exercise at a time, a few reps whenever you have a minute, and it adjusts as you get stronger. No equipment, no accounts, no ads.",
+      "Get fit in minutes. No gym required. One exercise whenever you have a minute, and it gets harder as you get stronger. No equipment, no sign-up, no ads.",
     action: {
       label: "View on the App Store",
       href: microFitAppStore,
@@ -68,7 +68,7 @@ const projects: Project[] = [
     name: "Verses",
     accent: { light: "#2f6e5b", dark: "#c89a5a" },
     description:
-      "An iPhone and iPad app for memorizing Bahá'í prayers by hiding the words you know and saying them out loud.",
+      "Know your prayers by heart. Hide the words you know, say the prayer out loud, and it listens for every word.",
     action: {
       label: "View on the App Store",
       href: versesAppStore,
@@ -87,7 +87,7 @@ const projects: Project[] = [
     name: "Bahá'í Daily Trivia",
     accent: { light: "#6f63d6", dark: "#a99cff" },
     description:
-      "A daily Bahá'í trivia game. Five new questions every day, from easy to hard, and everyone gets the same ones. Every question cites its source in the Bahá'í Reference Library.",
+      "Learn the Faith, five questions a day. Every answer links to the passage in the Bahá'í Reference Library it comes from. No account, nothing to install.",
     action: { label: "Play today's questions", href: triviaUrl, kind: "external" },
     page: "/trivia",
     icon: "/trivia/icon.svg",
@@ -102,7 +102,7 @@ const projects: Project[] = [
     name: "Bahá'í Apps",
     accent: { light: "#0068d6", dark: "#52a8ff" },
     description:
-      "A directory of apps made by Bahá'ís, for prayer, study, the calendar, and more. Search by topic and language, share an idea for an app someone should build, or add your own.",
+      "Apps made by Bahá'ís, all in one place. Search by topic and language, ask for an app someone should build, or add your own.",
     action: { label: "Browse the apps", href: "https://www.bahaiapps.com", kind: "external" },
     media: {
       src: "/bahaiapps/catalog.webp",
@@ -116,9 +116,9 @@ const projects: Project[] = [
     accent: { light: "#f26a2b", dark: "#f26a2b" },
     description: (
       <>
-        Quill is a minimal Markdown editor that combines my favorite parts of{" "}
-        <a href="https://ia.net/writer">iA Writer</a> and <a href="https://obsidian.md">Obsidian</a> plus some of my own
-        thoughtful conveniences. Everything you write is a plain Markdown file in a folder you choose.
+        Write without distractions, in files you own. The focus of <a href="https://ia.net/writer">iA Writer</a> and
+        the links of <a href="https://obsidian.md">Obsidian</a>, and every note is a plain Markdown file in a folder you
+        choose.
       </>
     ),
     action: {
@@ -142,7 +142,7 @@ const projects: Project[] = [
     name: "/job",
     accent: { light: "#e27042", dark: "#e27042" },
     description:
-      "A free, open-source job search and networking tool that runs on Claude Code and Next JS. It finds leads, their email addresses, and helps you draft cold emails.",
+      "Stop scrolling job boards. It finds companies building what you've built, the openings there that fit you, and who to email. Free and open source, on Claude Code.",
     action: { label: "View on GitHub", href: "https://github.com/slashjob/job", kind: "github" },
     page: "/job",
     icon: "/job/icon.svg",

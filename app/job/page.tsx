@@ -5,13 +5,13 @@ import { Features, Intro, ProductPage, Showcase, ShowcaseText, type Feature } fr
 const source = "https://github.com/slashjob/job";
 
 const description =
-  "/job is a free, open-source job search tool that runs on Claude Code: it finds companies building what you've built, their openings, and who to write to.";
+  "Stop scrolling job boards. /job finds companies building what you've built, the openings there that fit you, and who to write to. Free and open source, on Claude Code.";
 
 export const metadata: Metadata = {
-  title: "/job — automate your job search, for free",
+  title: "/job — stop scrolling job boards",
   description,
   openGraph: {
-    title: "/job — automate your job search, for free",
+    title: "/job — stop scrolling job boards",
     description,
     url: "/job",
     siteName: "Faizi Fifita",
@@ -48,11 +48,10 @@ const install =
 export default function JobPage() {
   return (
     <ProductPage>
-      <Intro icon="/job/icon.svg" name="/job" tagline="Automate your job search, for free.">
+      <Intro icon="/job/icon.svg" name="/job" tagline="Stop scrolling job boards.">
         <p className="bio">
-          /job is a free, open-source job search and networking tool that runs on Claude Code. Instead of scrolling job
-          boards, it finds companies in the news building what you've already built, the openings there that fit you,
-          and the people to write to, then helps you write to them.
+          /job finds companies in the news building what you've already built, the openings there that fit you, and
+          the people to write to. Then it helps you write to them. Free and open source, on Claude Code.
         </p>
         <p className="bio">
           You'll need <a href="https://code.claude.com/docs/en/quickstart">Claude Code</a> and Chrome or Edge. Paste

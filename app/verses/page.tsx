@@ -15,13 +15,13 @@ import { VersesInterview } from "./interview";
 import { versesAppStore } from "./release";
 
 const description =
-  "Verses is an iPhone and iPad app for learning Bahá'í prayers by heart: hide the words you know, then say the prayer out loud while it listens on your iPhone.";
+  "Know your prayers by heart. Verses hides the words you know, then listens on your iPhone while you say the prayer out loud.";
 
 export const metadata: Metadata = {
-  title: "Verses — learn prayers by heart",
+  title: "Verses — know your prayers by heart",
   description,
   openGraph: {
-    title: "Verses — learn prayers by heart",
+    title: "Verses — know your prayers by heart",
     description,
     url: "/verses",
     siteName: "Faizi Fifita",
@@ -102,14 +102,14 @@ const shots: Shot[] = [
 export default function VersesPage() {
   return (
     <ProductPage>
-      <Intro icon="/verses/icon.webp" name="Verses" tagline="Learn prayers by heart.">
+      <Intro icon="/verses/icon.webp" name="Verses" tagline="Know your prayers by heart.">
         <p className="bio">
-          Verses helps you memorize Bahá'í prayers. Open a prayer, hide the words you already know, and say it out loud.
-          Each time you come back, hide a few more, until the page is empty and the prayer is yours.
+          Hide the words you know. Say the prayer out loud. Come back and hide a few more, until the page is empty and
+          the prayer is yours.
         </p>
         <p className="bio">
-          Version 2.0 rebuilt it from the ground up, around a speech model that runs on the iPhone itself and listens
-          for every word of the prayer.
+          It listens for every word, with a speech model that runs on the iPhone itself. Nothing you say leaves your
+          phone.
         </p>
       </Intro>
 

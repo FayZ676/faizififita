@@ -11,7 +11,7 @@ export default function Image() {
     icon: "verses-icon.png",
     shot: "verses-recite.png",
     name: "Verses",
-    tagline: "Learn prayers by heart.",
+    tagline: "Know your prayers by heart.",
     platforms: "Memorization app for iPhone and iPad",
   });
 }
