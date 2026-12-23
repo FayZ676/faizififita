@@ -6,6 +6,7 @@ import { quillAppStore, quillDownload, quillRelease } from "./quill/release";
 import { triviaUrl } from "./trivia/release";
 import { versesAppStore } from "./verses/release";
 import { microFitAppStore } from "./microfit/release";
+import { unreelAppStore } from "./unreel/release";
 import { ContactLink } from "./contact";
 import { Footer, Nav } from "./site";
 
@@ -36,6 +37,11 @@ const projects: Project[] = [
     accent: { light: "#1c1e22", dark: "#f5f0e6" },
     description:
       "Social media without ads, AI or algorithms. Works with Instagram and YouTube: you choose what to hide, from short videos to people you don't follow, and set a daily limit. Free, on iPhone.",
+    action: {
+      label: "View on the App Store",
+      href: unreelAppStore,
+      kind: "external",
+    },
     page: "/unreel",
     icon: "/unreel/icon.webp",
     media: {

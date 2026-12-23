@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
-import { BanIcon, EyeOffIcon, HourglassIcon, LockIcon, PhoneIcon, ShieldBanIcon, UsersIcon } from "../icons";
+import {
+  BanIcon,
+  ExternalIcon,
+  EyeOffIcon,
+  HourglassIcon,
+  LockIcon,
+  PhoneIcon,
+  ShieldBanIcon,
+  UsersIcon,
+} from "../icons";
 import { Gallery, type Shot } from "../gallery";
+import { unreelAppStore } from "./release";
 import { Features, Intro, ProductPage, Showcase, ShowcaseText, type Feature } from "../product";
 
 const description =
@@ -99,13 +109,21 @@ export default function UnreelPage() {
       <Showcase title="iPhone" icon={PhoneIcon}>
         <ShowcaseText
           actions={
-            <p className="note">
-              Unreel is not affiliated with, endorsed by or sponsored by Instagram, Meta, YouTube or Google. You sign in
-              to your own accounts on their websites, inside Unreel.
-            </p>
+            <>
+              <div className="actions">
+                <a className="button" href={unreelAppStore}>
+                  View on the App Store
+                  <ExternalIcon className="icon" />
+                </a>
+              </div>
+              <p className="note">
+                Unreel is not affiliated with, endorsed by or sponsored by Instagram, Meta, YouTube or Google. You sign
+                in to your own accounts on their websites, inside Unreel.
+              </p>
+            </>
           }
         >
-          Coming soon to the App Store. Free. No account.
+          On the App Store. Free. No account.
         </ShowcaseText>
         <Gallery shots={shots} label="Unreel on iPhone" className="stage devices" />
       </Showcase>
