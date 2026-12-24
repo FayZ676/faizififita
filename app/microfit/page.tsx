@@ -114,8 +114,6 @@ export default function MicroFitPage() {
         <p className="bio">No equipment. No sign-up. No ads.</p>
       </Intro>
 
-      <Features features={features} more={moreFeatures} />
-
       <Showcase title="iPhone" icon={PhoneIcon}>
         <ShowcaseText
           actions={
@@ -131,6 +129,8 @@ export default function MicroFitPage() {
         </ShowcaseText>
         <Gallery shots={shots} label="Micro Fit on iPhone" className="stage devices" />
       </Showcase>
+
+      <Features features={features} more={moreFeatures} />
     </ProductPage>
   );
 }

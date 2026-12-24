@@ -104,8 +104,6 @@ export default function UnreelPage() {
         </p>
       </Intro>
 
-      <Features features={features} more={moreFeatures} />
-
       <Showcase title="iPhone" icon={PhoneIcon}>
         <ShowcaseText
           actions={
@@ -127,6 +125,8 @@ export default function UnreelPage() {
         </ShowcaseText>
         <Gallery shots={shots} label="Unreel on iPhone" className="stage devices" />
       </Showcase>
+
+      <Features features={features} more={moreFeatures} />
     </ProductPage>
   );
 }

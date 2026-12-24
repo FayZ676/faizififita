@@ -143,8 +143,6 @@ export default async function QuillPage() {
         </p>
       </Intro>
 
-      <Features features={features} more={moreFeatures} />
-
       <Showcase title="Mac" icon={LaptopIcon}>
         <ShowcaseText
           actions={
@@ -185,6 +183,8 @@ export default async function QuillPage() {
         </ShowcaseText>
         <Gallery shots={deviceShots} label="Quill on iPhone and iPad" className="stage devices" />
       </Showcase>
+
+      <Features features={features} more={moreFeatures} />
     </ProductPage>
   );
 }

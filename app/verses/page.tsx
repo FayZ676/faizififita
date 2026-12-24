@@ -113,8 +113,6 @@ export default function VersesPage() {
         </p>
       </Intro>
 
-      <Features features={features} more={moreFeatures} />
-
       <Showcase title="iPhone and iPad" icon={PhoneIcon}>
         <ShowcaseText
           actions={
@@ -130,6 +128,8 @@ export default function VersesPage() {
         </ShowcaseText>
         <Gallery shots={shots} label="Verses on iPhone" className="stage devices" />
       </Showcase>
+
+      <Features features={features} more={moreFeatures} />
 
       <Showcase title="Interview" icon={MicIcon}>
         <ShowcaseText>Bahá'í Blog sat down with me to talk about Verses.</ShowcaseText>

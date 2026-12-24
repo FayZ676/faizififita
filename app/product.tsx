@@ -2,7 +2,7 @@ import type { ComponentType, ReactNode } from "react";
 import { Footer, Nav } from "./site";
 
 // The pieces every product page is built from, so the layout changes here for all of them:
-// an intro with the icon and name, the features, then a showcase for each place it runs
+// an intro with the icon and name, a showcase for each place it runs, then the features
 
 type Icon = ComponentType<{ className?: string }>;
 

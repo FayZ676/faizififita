@@ -85,8 +85,6 @@ export default function LatestTimesPage() {
         </p>
       </Intro>
 
-      <Features features={features} more={moreFeatures} />
-
       <Showcase title="In your browser" icon={LaptopIcon}>
         <ShowcaseText
           actions={
@@ -102,6 +100,8 @@ export default function LatestTimesPage() {
         </ShowcaseText>
         <Gallery shots={shots} label="The Latest Times" className="stage" />
       </Showcase>
+
+      <Features features={features} more={moreFeatures} />
     </ProductPage>
   );
 }

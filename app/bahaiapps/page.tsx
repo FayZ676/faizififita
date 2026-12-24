@@ -96,8 +96,6 @@ export default function BahaiAppsPage() {
         </p>
       </Intro>
 
-      <Features features={features} more={moreFeatures} />
-
       <Showcase title="In your browser" icon={LaptopIcon}>
         <ShowcaseText
           actions={
@@ -116,6 +114,8 @@ export default function BahaiAppsPage() {
         </ShowcaseText>
         <Gallery shots={shots} label="Bahá'í Apps" className="stage" />
       </Showcase>
+
+      <Features features={features} more={moreFeatures} />
     </ProductPage>
   );
 }

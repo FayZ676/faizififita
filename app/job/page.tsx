@@ -66,8 +66,6 @@ export default function JobPage() {
         </div>
       </Intro>
 
-      <Features features={features} />
-
       <Showcase title="The dashboard">
         <ShowcaseText>
           Every company /job finds, with the news that turned it up and which of your projects it matches. Type to /job
@@ -109,6 +107,8 @@ export default function JobPage() {
           />
         </div>
       </Showcase>
+
+      <Features features={features} />
     </ProductPage>
   );
 }

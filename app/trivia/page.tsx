@@ -108,8 +108,6 @@ export default function TriviaPage() {
         </p>
       </Intro>
 
-      <Features features={features} more={moreFeatures} />
-
       <Showcase title="In your browser" icon={LaptopIcon}>
         <ShowcaseText
           actions={
@@ -125,6 +123,8 @@ export default function TriviaPage() {
         </ShowcaseText>
         <Gallery shots={shots} label="Bahá'í Daily Trivia" className="stage" />
       </Showcase>
+
+      <Features features={features} more={moreFeatures} />
     </ProductPage>
   );
 }

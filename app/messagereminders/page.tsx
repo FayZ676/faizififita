@@ -94,12 +94,12 @@ export default function MessageRemindersPage() {
         </p>
       </Intro>
 
-      <Features features={features} more={moreFeatures} />
-
       <Showcase title="iPhone" icon={PhoneIcon}>
         <ShowcaseText>For iOS 18 or later. Not on the App Store yet.</ShowcaseText>
         <Gallery shots={shots} label="Message Reminders on iPhone" className="stage devices" />
       </Showcase>
+
+      <Features features={features} more={moreFeatures} />
     </ProductPage>
   );
 }
