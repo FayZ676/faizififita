@@ -7,6 +7,8 @@ import { triviaUrl } from "./trivia/release";
 import { versesAppStore } from "./verses/release";
 import { microFitAppStore } from "./microfit/release";
 import { unreelAppStore } from "./unreel/release";
+import { bahaiAppsUrl } from "./bahaiapps/release";
+import { openFeedSource } from "./openfeed/release";
 import { ContactLink } from "./contact";
 import { Footer, Nav } from "./site";
 
@@ -109,7 +111,8 @@ const projects: Project[] = [
     accent: { light: "#0068d6", dark: "#52a8ff" },
     description:
       "Apps made by Bahá'ís, all in one place. Search by topic and language, ask for an app someone should build, or add your own.",
-    action: { label: "Browse the apps", href: "https://www.bahaiapps.com", kind: "external" },
+    action: { label: "Browse the apps", href: bahaiAppsUrl, kind: "external" },
+    page: "/bahaiapps",
     media: {
       src: "/bahaiapps/catalog.webp",
       alt: "The Bahá'í Apps catalog: a search bar with topic and language filters above a grid of apps, each with its icon and a line about it.",
@@ -149,6 +152,7 @@ const projects: Project[] = [
     accent: { light: "#157a8c", dark: "#3cc472" },
     description:
       "Never miss a birthday, a check-in or a good morning. Write a text once and pick when it's due: your iPhone reminds you with it ready to send. No account, and it collects nothing.",
+    page: "/messagereminders",
     icon: "/messagereminders/icon.webp",
     media: {
       src: "/messagereminders/messages.webp",
@@ -162,7 +166,8 @@ const projects: Project[] = [
     accent: { light: "#9a4a00", dark: "#f0ac62" },
     description:
       "News about what you care about, and nothing else. Say what you're interested in, in your own words, and AI reads about 40 tech sites and keeps only the stories that fit. Host your own, with no ads.",
-    action: { label: "View on GitHub", href: "https://github.com/FayZ676/custom-news", kind: "github" },
+    action: { label: "View on GitHub", href: openFeedSource, kind: "github" },
+    page: "/openfeed",
     media: {
       src: "/openfeed/front.webp",
       alt: "OpenFeed laid out like a newspaper: a lead story about fast-spinning asteroids under a wide picture, with a story about SpaceX's Starship below it.",

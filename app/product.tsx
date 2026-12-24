@@ -24,14 +24,15 @@ export function Intro({
   tagline,
   children,
 }: {
-  icon: string;
+  // Left out until the project has one
+  icon?: string;
   name: string;
   tagline: string;
   children: ReactNode;
 }) {
   return (
     <header className="intro">
-      <img className="app-icon" src={icon} alt={`${name}'s icon`} width={256} height={256} />
+      {icon && <img className="app-icon" src={icon} alt={`${name}'s icon`} width={256} height={256} />}
       <h1>
         {name}. <span>{tagline}</span>
       </h1>

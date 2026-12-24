@@ -11,20 +11,22 @@ export async function productImage({
   tagline,
   platforms,
 }: {
-  icon: string;
+  icon?: string;
   shot: string;
   desktop?: boolean;
   name: string;
   tagline: string;
   platforms: string;
 }) {
-  const [iconData, shotData] = await Promise.all([ogAsset(icon), ogAsset(shot)]);
+  const [iconData, shotData] = await Promise.all([icon && ogAsset(icon), ogAsset(shot)]);
 
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", ...(desktop && { gap: 64 }), padding: "0 96px", background: "#f5f5f7", overflow: "hidden" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 28, ...(desktop ? { width: 440, flex: "none" } : { flex: 1 }) }}>
-          <img src={iconData} width={128} height={128} style={{ borderRadius: 29, boxShadow: "0 4px 16px rgb(0 0 0 / 0.12)" }} />
+          {iconData && (
+            <img src={iconData} width={128} height={128} style={{ borderRadius: 29, boxShadow: "0 4px 16px rgb(0 0 0 / 0.12)" }} />
+          )}
           <div style={{ fontSize: 80, lineHeight: 1, letterSpacing: -2, color: "#000000" }}>{`${name}.`}</div>
           <div style={{ fontSize: 44, lineHeight: 1.15, color: "#6e6e73" }}>{tagline}</div>
           <div style={{ fontSize: 28, color: "#6e6e73" }}>{platforms}</div>
