@@ -164,10 +164,10 @@ const projects: Project[] = [
       "News about what you care about, and nothing else. Say what you're interested in, in your own words, and AI reads about 40 tech sites and keeps only the stories that fit. Host your own, with no ads.",
     action: { label: "View on GitHub", href: "https://github.com/FayZ676/custom-news", kind: "github" },
     media: {
-      src: "/openfeed/queries.webp",
-      alt: "OpenFeed with three interests written in plain words, such as new AI models to run on a laptop, over the feed of stories found for them.",
+      src: "/openfeed/front.webp",
+      alt: "OpenFeed laid out like a newspaper: a lead story about fast-spinning asteroids under a wide picture, with a story about SpaceX's Starship below it.",
       width: 1600,
-      height: 1136,
+      height: 1424,
     },
   },
   {
