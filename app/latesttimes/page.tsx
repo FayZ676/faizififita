@@ -2,18 +2,18 @@ import type { Metadata } from "next";
 import { GitHubIcon, LaptopIcon, NewspaperIcon, PencilIcon, RssIcon, ServerIcon, ShareIcon, SparklesIcon } from "../icons";
 import { Gallery, type Shot } from "../gallery";
 import { Features, Intro, ProductPage, Showcase, ShowcaseText, type Feature } from "../product";
-import { openFeedSource } from "./release";
+import { latestTimesSource } from "./release";
 
 const description =
-  "News about what you care about, and nothing else. Tell OpenFeed your interests in your own words, and AI finds the stories that fit. Host your own.";
+  "News about what you care about, and nothing else. Tell The Latest Times your interests in your own words, and AI finds the stories that fit. Host your own.";
 
 export const metadata: Metadata = {
-  title: "OpenFeed — news about what you care about",
+  title: "The Latest Times — news about what you care about",
   description,
   openGraph: {
-    title: "OpenFeed — news about what you care about",
+    title: "The Latest Times — news about what you care about",
     description,
-    url: "/openfeed",
+    url: "/latesttimes",
     siteName: "Faizi Fifita",
     type: "website",
   },
@@ -59,29 +59,29 @@ const shot = { width: 1600, height: 1424, className: "mac" };
 // The front page, then your own interests, then a story opened
 const shots: Shot[] = [
   {
-    src: "/openfeed/front.webp",
-    alt: "OpenFeed laid out like a newspaper: a lead story about fast-spinning asteroids under a wide picture, with a story about SpaceX's Starship below it.",
+    src: "/latesttimes/front.webp",
+    alt: "The Latest Times laid out like a newspaper: a lead story about fast-spinning asteroids under a wide picture, with a story about SpaceX's Starship below it.",
     ...shot,
   },
   {
-    src: "/openfeed/mine.webp",
-    alt: "My Articles in OpenFeed: two interests, Anything New In Space and Discoveries In Physics And Biology, each with the stories found for it.",
+    src: "/latesttimes/mine.webp",
+    alt: "My Articles in The Latest Times: two interests, Anything New In Space and Discoveries In Physics And Biology, each with the stories found for it.",
     ...shot,
   },
   {
-    src: "/openfeed/story.webp",
-    alt: "A story opened in OpenFeed: its headline, picture and summary, with a link to the article and a button to copy a link to share.",
+    src: "/latesttimes/story.webp",
+    alt: "A story opened in The Latest Times: its headline, picture and summary, with a link to the article and a button to copy a link to share.",
     ...shot,
   },
 ];
 
-export default function OpenFeedPage() {
+export default function LatestTimesPage() {
   return (
     <ProductPage>
-      <Intro name="OpenFeed" tagline="News about what you care about, and nothing else.">
+      <Intro name="The Latest Times" tagline="News about what you care about, and nothing else.">
         <p className="bio">
-          Tell it what you're interested in, in your own words. OpenFeed reads the news for you and keeps the stories
-          that fit.
+          Tell it what you're interested in, in your own words. It reads the news for you and keeps the stories that
+          fit.
         </p>
       </Intro>
 
@@ -91,7 +91,7 @@ export default function OpenFeedPage() {
         <ShowcaseText
           actions={
             <div className="actions">
-              <a className="button" href={openFeedSource}>
+              <a className="button" href={latestTimesSource}>
                 <GitHubIcon className="icon" />
                 View on GitHub
               </a>
@@ -100,7 +100,7 @@ export default function OpenFeedPage() {
         >
           Host your own. The source and a setup guide are on GitHub.
         </ShowcaseText>
-        <Gallery shots={shots} label="OpenFeed" className="stage" />
+        <Gallery shots={shots} label="The Latest Times" className="stage" />
       </Showcase>
     </ProductPage>
   );

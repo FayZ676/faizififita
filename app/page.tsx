@@ -8,7 +8,7 @@ import { versesAppStore } from "./verses/release";
 import { microFitAppStore } from "./microfit/release";
 import { unreelAppStore } from "./unreel/release";
 import { bahaiAppsUrl } from "./bahaiapps/release";
-import { openFeedSource } from "./openfeed/release";
+import { latestTimesSource } from "./latesttimes/release";
 import { ContactLink } from "./contact";
 import { Footer, Nav } from "./site";
 
@@ -162,15 +162,15 @@ const projects: Project[] = [
     },
   },
   {
-    name: "OpenFeed",
+    name: "The Latest Times",
     accent: { light: "#9a4a00", dark: "#f0ac62" },
     description:
       "News about what you care about, and nothing else. Say what you're interested in, in your own words, and AI reads about 40 tech sites and keeps only the stories that fit. Host your own, with no ads.",
-    action: { label: "View on GitHub", href: openFeedSource, kind: "github" },
-    page: "/openfeed",
+    action: { label: "View on GitHub", href: latestTimesSource, kind: "github" },
+    page: "/latesttimes",
     media: {
-      src: "/openfeed/front.webp",
-      alt: "OpenFeed laid out like a newspaper: a lead story about fast-spinning asteroids under a wide picture, with a story about SpaceX's Starship below it.",
+      src: "/latesttimes/front.webp",
+      alt: "The Latest Times laid out like a newspaper: a lead story about fast-spinning asteroids under a wide picture, with a story about SpaceX's Starship below it.",
       width: 1600,
       height: 1424,
     },
