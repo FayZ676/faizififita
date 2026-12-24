@@ -170,9 +170,9 @@ const projects: Project[] = [
     page: "/latesttimes",
     media: {
       src: "/latesttimes/front.webp",
-      alt: "The Latest Times laid out like a newspaper: a lead story about fast-spinning asteroids under a wide picture, with a story about SpaceX's Starship below it.",
+      alt: "The Latest Times laid out like a newspaper: its name and the date at the top, then a lead story about SpaceX's Starship under a wide picture.",
       width: 1600,
-      height: 1424,
+      height: 1397,
     },
   },
   {

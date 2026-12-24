@@ -28,12 +28,12 @@ const features: Feature[] = [
   {
     title: "AI does the sorting",
     icon: SparklesIcon,
-    text: "It goes through the news for each of your interests and leaves out what doesn't fit.",
+    text: "It leaves out what doesn't fit, and every story it keeps says why you're seeing it.",
   },
   {
     title: "Laid out like a newspaper",
     icon: NewspaperIcon,
-    text: "The biggest story leads, under a wide picture, and the rest follow by size.",
+    text: "The story that fits you best leads, under a wide picture, and the rest follow by size.",
   },
   {
     title: "Sources worth reading",
@@ -54,23 +54,23 @@ const features: Feature[] = [
 
 const moreFeatures = ["No ads", "Stories you've read step aside", "Search the news", "Light and dark"];
 
-const shot = { width: 1600, height: 1424, className: "mac" };
+const shot = { width: 1600, height: 1397, className: "mac" };
 
 // The front page, then your own interests, then a story opened
 const shots: Shot[] = [
   {
     src: "/latesttimes/front.webp",
-    alt: "The Latest Times laid out like a newspaper: a lead story about fast-spinning asteroids under a wide picture, with a story about SpaceX's Starship below it.",
+    alt: "The Latest Times laid out like a newspaper: its name and the date at the top, then a lead story about SpaceX's Starship under a wide picture.",
     ...shot,
   },
   {
     src: "/latesttimes/mine.webp",
-    alt: "My Articles in The Latest Times: two interests, Anything New In Space and Discoveries In Physics And Biology, each with the stories found for it.",
+    alt: "My Articles in The Latest Times: two interests, Anything new in space and Discoveries in physics and biology, each with the stories found for it.",
     ...shot,
   },
   {
     src: "/latesttimes/story.webp",
-    alt: "A story opened in The Latest Times: its headline, picture and summary, with a link to the article and a button to copy a link to share.",
+    alt: "A story opened in The Latest Times: its headline, picture and summary, why it was picked, a link to the article and a button to copy a link to share.",
     ...shot,
   },
 ];
