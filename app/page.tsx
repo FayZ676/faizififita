@@ -145,6 +145,32 @@ const projects: Project[] = [
     },
   },
   {
+    name: "Message Reminders",
+    accent: { light: "#157a8c", dark: "#3cc472" },
+    description:
+      "Never miss a birthday, a check-in or a good morning. Write a text once and pick when it's due: your iPhone reminds you with it ready to send. No account, and it collects nothing.",
+    icon: "/messagereminders/icon.webp",
+    media: {
+      src: "/messagereminders/messages.webp",
+      alt: "Message Reminders on iPhone: lists for family, birthdays and friends, above three messages, each with who it's for, what it says and when it's next due.",
+      width: 736,
+      height: 1599,
+    },
+  },
+  {
+    name: "OpenFeed",
+    accent: { light: "#9a4a00", dark: "#f0ac62" },
+    description:
+      "News about what you care about, and nothing else. Say what you're interested in, in your own words, and AI reads about 40 tech sites and keeps only the stories that fit. Host your own, with no ads.",
+    action: { label: "View on GitHub", href: "https://github.com/FayZ676/custom-news", kind: "github" },
+    media: {
+      src: "/openfeed/queries.webp",
+      alt: "OpenFeed with three interests written in plain words, such as new AI models to run on a laptop, over the feed of stories found for them.",
+      width: 1600,
+      height: 1136,
+    },
+  },
+  {
     name: "/job",
     accent: { light: "#e27042", dark: "#e27042" },
     description:
