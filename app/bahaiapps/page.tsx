@@ -55,7 +55,7 @@ const features: Feature[] = [
   },
   {
     title: "Over 70 apps",
-    symbol: "bahaiapps",
+    symbol: "apps",
     text: "For iPhone, Android and the web. Every new one is looked over before it's listed.",
   },
   {

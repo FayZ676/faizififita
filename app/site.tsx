@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { ContactLink } from "./contact";
 import { XIcon, YouTubeIcon } from "./icons";
-import { Dots, type SymbolName } from "./symbols";
+import { ProjectIcon } from "./project-icon";
+import type { Project } from "./projects";
 
 const social = [
   { label: "X", href: "https://x.com/faizif5a", icon: XIcon },
@@ -14,14 +15,14 @@ export function Top({
   section,
   title,
   tagline,
-  symbol,
+  project,
   actions,
   children,
 }: {
   section?: "blog";
   title: ReactNode;
   tagline?: ReactNode;
-  symbol?: SymbolName;
+  project?: Project;
   actions?: ReactNode;
   children: ReactNode;
 }) {
@@ -47,7 +48,7 @@ export function Top({
         <div className="hero">
           <div className="hero-title">
             <h1>
-              {symbol && <Dots name={symbol} travels />}
+              {project && <ProjectIcon project={project} />}
               {title}
             </h1>
             {tagline && <p>{tagline}</p>}

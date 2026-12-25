@@ -1,6 +1,6 @@
 /* One light color scheme: white, soft gray, ink, a pale peach to open each page, and the
    orange behind Faizi's photo for what matters most there. Projects bring a color of their
-   own only to their symbol.
+   own only in their icon.
 
    Spacing has one scale, so what belongs together sits together:
    8 inside a thing, 16 between its parts, 24 between things, 48 between columns, 80 between sections */
@@ -14,7 +14,7 @@
   --peach: #fff0ea;
   --orange: #ff4a19;
   --on-orange: #1b0a04;
-  /* Movement starts quickly and settles gently: --fast to answer a touch, --slow when something opens */
+  /* Movement starts quickly and settles gently: --fast to answer a touch, --slow when something arrives */
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --fast: 180ms;
   --slow: 320ms;
@@ -72,9 +72,9 @@ img {
   height: auto;
 }
 
-/* Everything lines up to the same two edges */
+/* Everything lines up to the same two edges, close enough that half the width is a comfortable line to read */
 .width {
-  max-width: 75rem;
+  max-width: 64rem;
   margin: 0 auto;
   padding-inline: 16px;
 }
@@ -89,6 +89,14 @@ img {
 .dots {
   display: block;
   flex: none;
+}
+
+/* Every project's icon has an app icon's corners, and an edge so the pale ones show on white */
+.project-icon {
+  display: block;
+  flex: none;
+  border-radius: 22.5%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1);
 }
 
 /* Links */
@@ -228,15 +236,14 @@ button:focus-visible {
   letter-spacing: -0.045em;
 }
 
-/* Beside a symbol the name keeps the width it would have had alone */
-.hero h1:has(.dots) {
+/* Beside an icon the name keeps the width it would have had alone */
+.hero h1:has(.project-icon) {
   max-width: none;
 }
 
-.hero h1 .dots {
+.hero h1 .project-icon {
   width: 1em;
   height: 1em;
-  color: var(--orange);
 }
 
 .hero-title > p {
@@ -325,115 +332,44 @@ section[id] {
   max-width: none;
 }
 
-/* The homepage's projects: rows, and the open one's details */
+/* The homepage's projects */
 
 .project-list {
   border-top: 1px solid var(--line);
 }
 
-.project-list > li {
+.project-list li {
   border-bottom: 1px solid var(--line);
   scroll-margin-top: 24px;
-  transition: background var(--slow) var(--ease);
 }
 
-.project-list > li[data-open="true"] {
-  background: var(--plate);
-}
-
-.project-list button {
-  display: flex;
+.project-list a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 16px;
-  width: 100%;
-  height: 60px;
-  padding: 0 16px;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 400;
-  text-align: left;
-  cursor: pointer;
+  gap: 8px 16px;
+  padding: 16px;
+  text-decoration: none;
   transition: background var(--fast) var(--ease);
 }
 
-.project-list button:hover {
+.project-list a:hover {
   background: var(--plate);
 }
 
-.project-list button:focus-visible {
+.project-list a:focus-visible {
   outline-offset: -2px;
 }
 
-.project-list button .dots {
-  width: 28px;
-  height: 28px;
-}
-
-.project-name {
-  flex: 1;
-}
-
+.project-list p,
 .project-where {
-  display: none;
   color: var(--quiet);
+}
+
+/* Under the words on a phone, at the end of the row where there's room */
+.project-where {
+  grid-column: 2;
   font-size: 0.875rem;
-  font-weight: 400;
-}
-
-.project-chevron {
-  color: var(--quiet);
-  transition: rotate var(--slow) var(--ease);
-}
-
-/* Closed details keep their place in the page at no height, so they can open smoothly. Hidden, they can't be reached
-   by keyboard or read out */
-.project-details {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  opacity: 0;
-  transition:
-    grid-template-rows var(--slow) var(--ease),
-    opacity var(--slow) var(--ease),
-    visibility var(--slow);
-}
-
-[data-open="true"] > .project-details {
-  grid-template-rows: 1fr;
-  visibility: visible;
-  opacity: 1;
-}
-
-.project-details > div {
-  display: grid;
-  gap: 16px;
-  min-height: 0;
-  padding: 0 16px;
-  overflow: hidden;
-  transition: padding var(--slow) var(--ease);
-}
-
-[data-open="true"] > .project-details > div {
-  padding-bottom: 16px;
-}
-
-/* What waits beside the list until you pick a project. A phone opens projects in the list, so it has no need of it */
-.project-board {
-  display: none;
-}
-
-.project-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.project-foot .where {
-  color: var(--quiet);
 }
 
 /* A project's page */
@@ -626,6 +562,14 @@ section[id] {
 
 /* Room for tiles side by side */
 @media (min-width: 640px) {
+  .project-list a {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .project-where {
+    grid-column: auto;
+  }
+
   .features {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
     gap: 24px;
@@ -665,106 +609,22 @@ section[id] {
   .shots {
     column-gap: 48px;
   }
-
-  /* The open project's details fill the other column, level with the top of the list */
-  .projects {
-    position: relative;
-  }
-
-  .project-list {
-    width: calc(50% - 24px);
-  }
-
-  .project-details,
-  .project-board {
-    position: absolute;
-    top: 0;
-    left: calc(50% + 24px);
-    width: calc(50% - 24px);
-  }
-
-  /* In the same spot, the old one clears quickly and the new one follows, so the two are never read at once */
-  .project-details,
-  .project-board {
-    transition:
-      opacity 100ms linear,
-      visibility 100ms;
-  }
-
-  [data-open="true"] > .project-details,
-  .project-board[data-open="true"] {
-    transition: opacity var(--slow) var(--ease) 80ms;
-  }
-
-  .project-details {
-    grid-template-rows: 1fr;
-  }
-
-  .project-details > div,
-  [data-open="true"] > .project-details > div {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 24px;
-    padding: 0;
-    overflow: visible;
-  }
-
-  .project-details .frame {
-    grid-column: 1 / -1;
-  }
-
-  .project-board {
-    display: grid;
-    gap: 24px;
-    color: var(--quiet);
-  }
-
-  .project-board[data-open="false"] {
-    visibility: hidden;
-    opacity: 0;
-  }
-
-  .project-board .frame {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    place-items: center;
-    padding: 24px;
-  }
-
-  .project-where {
-    display: block;
-  }
-
-  .project-chevron,
-  .project-foot .where {
-    display: none;
-  }
-}
-
-[data-open="true"] .project-chevron {
-  rotate: 180deg;
 }
 
 /* Movement, for everyone who hasn't asked their device for less of it */
 @media (prefers-reduced-motion: no-preference) {
-  /* A symbol's dots grow in one breath when you point at what it belongs to, or open it */
+  /* A symbol's dots grow in one breath when you point at what it belongs to */
   @media (hover: hover) {
-    :is(.project-list button, .next, .features li):hover .dots path {
+    .features li:hover .dots path {
       animation: dots var(--slow) var(--ease);
       --from: 0.4;
     }
   }
 
-  .project-list [data-open="true"] button .dots path {
-    animation: dots var(--slow) var(--ease);
-    --from: 0.4;
-  }
-
   /* As a page loads it arrives from the top down: what it's called, what it's about, what to do, then what's below */
   .hero > *,
   main > section:first-child > :is(h2, .shots),
-  .project-list h3,
-  .project-board > *,
+  :where(.project-list) a,
   .post {
     animation: rise 640ms var(--ease) backwards;
     animation-delay: var(--wait, 0ms);
@@ -783,46 +643,33 @@ section[id] {
     --wait: 300ms;
   }
 
-  .project-board > * {
-    --wait: 340ms;
-  }
-
-  .project-list h3 {
+  :where(.project-list) a {
     --wait: calc(340ms + 50ms * var(--i, 0));
   }
 
-  .hero h1 .dots path,
-  .project-board .dots path {
-    animation: dots 640ms var(--ease) backwards;
-  }
-
-  .project-board .dots path {
-    animation-delay: calc(440ms + 50ms * var(--i, 0));
-  }
-
-  /* Places in line, for the rows and the symbols beside them */
-  :is(.project-list > li, .project-board .dots):nth-child(2) {
+  /* Places in line, for the rows */
+  .project-list > li:nth-child(2) {
     --i: 1;
   }
-  :is(.project-list > li, .project-board .dots):nth-child(3) {
+  .project-list > li:nth-child(3) {
     --i: 2;
   }
-  :is(.project-list > li, .project-board .dots):nth-child(4) {
+  .project-list > li:nth-child(4) {
     --i: 3;
   }
-  :is(.project-list > li, .project-board .dots):nth-child(5) {
+  .project-list > li:nth-child(5) {
     --i: 4;
   }
-  :is(.project-list > li, .project-board .dots):nth-child(6) {
+  .project-list > li:nth-child(6) {
     --i: 5;
   }
-  :is(.project-list > li, .project-board .dots):nth-child(7) {
+  .project-list > li:nth-child(7) {
     --i: 6;
   }
-  :is(.project-list > li, .project-board .dots):nth-child(8) {
+  .project-list > li:nth-child(8) {
     --i: 7;
   }
-  :is(.project-list > li, .project-board .dots):nth-child(9) {
+  .project-list > li:nth-child(9) {
     --i: 8;
   }
 
@@ -857,7 +704,7 @@ section[id] {
     opacity: 0;
   }
 
-  /* One page flows into the next: the peach block changes height, a project's symbol moves to its new place, and the
+  /* One page flows into the next: the peach block changes height, a project's icon moves to its new place, and the
      rest fades */
   @view-transition {
     navigation: auto;

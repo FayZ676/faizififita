@@ -12,7 +12,7 @@ const arrivals = [
   ".note",
   ".next",
   ".video",
-  ".project-list h3",
+  ".project-list a",
   ".post > *",
 ].join();
 

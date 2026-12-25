@@ -2,8 +2,8 @@ import { ImageResponse } from "next/og";
 import type { ReactNode } from "react";
 import { colors } from "../colors";
 import type { View } from "../frame";
-import { project } from "../projects";
-import { Dots, type SymbolName } from "../symbols";
+import { InitialIcon } from "../project-icon";
+import { project, type Project, type Slug } from "../projects";
 import { ogAsset, ogOptions } from "./og";
 
 // A screenshot from app/_og, and the part of it to show
@@ -32,14 +32,22 @@ export async function preview(children: ReactNode) {
   );
 }
 
-// A symbol, a title and a line about it, beside a screenshot in the same frame the pages use
+// A project's icon as next/og can draw it: the PNG or SVG its page uses in the browser's tab, not the WebP on the page
+export async function PreviewIcon({ project, size }: { project: Project; size: number }) {
+  if ("initial" in project.icon) return <InitialIcon {...project.icon} size={size} />;
+  const file = project.icon.src.endsWith(".svg") ? "icon.svg" : "icon.png";
+  const src = await ogAsset(`../${project.slug}/${file}`);
+  return <img src={src} width={size} height={size} style={{ borderRadius: size * 0.225 }} />;
+}
+
+// A project's icon, a title and a line about it, beside a screenshot in the same frame the pages use
 export async function shotPreview({
-  symbol,
+  slug,
   title,
   about,
   shot,
 }: {
-  symbol: SymbolName;
+  slug: Slug;
   title: string;
   about: string;
   shot: OgShot;
@@ -51,7 +59,7 @@ export async function shotPreview({
   return preview(
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 24, width: 496 }}>
-        <Dots name={symbol} size={88} color={colors.orange} />
+        <PreviewIcon project={project(slug)} size={88} />
         <div style={{ fontSize: 60, fontWeight: 500, lineHeight: 1.05, letterSpacing: -2.5 }}>{title}</div>
         <div style={{ fontSize: 28, lineHeight: 1.4 }}>{about}</div>
       </div>
@@ -86,7 +94,7 @@ export async function shotPreview({
   );
 }
 
-export function productPreview(slug: SymbolName, shot: OgShot) {
+export function productPreview(slug: Slug, shot: OgShot) {
   const { name, tagline } = project(slug);
-  return shotPreview({ symbol: slug, title: name, about: tagline, shot });
+  return shotPreview({ slug, title: name, about: tagline, shot });
 }

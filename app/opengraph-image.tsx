@@ -1,7 +1,6 @@
 import { ogAsset, size } from "./_og/og";
-import { preview } from "./_og/preview";
+import { preview, PreviewIcon } from "./_og/preview";
 import { projects } from "./projects";
-import { Dots } from "./symbols";
 
 export { size };
 export const contentType = "image/png";
@@ -22,7 +21,7 @@ export default async function Image() {
       </div>
       <div style={{ display: "flex", justifyContent: "space-between" }}>
         {projects.map((project) => (
-          <Dots key={project.slug} name={project.slug} size={72} color={project.color} />
+          <PreviewIcon key={project.slug} project={project} size={80} />
         ))}
       </div>
     </div>,

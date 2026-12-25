@@ -129,14 +129,6 @@ export function ArrowRightIcon(props: IconProps) {
   );
 }
 
-export function ChevronDownIcon(props: IconProps) {
-  return (
-    <Line {...props}>
-      <path d="m6 9 6 6 6-6" />
-    </Line>
-  );
-}
-
 export function GlobeIcon(props: IconProps) {
   return (
     <Line {...props}>

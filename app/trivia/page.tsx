@@ -55,7 +55,7 @@ const features: Feature[] = [
   },
   {
     title: "Over 500 questions",
-    symbol: "trivia",
+    symbol: "question",
     text: "More are added every month, and no question comes back within a year.",
   },
   {

@@ -1,21 +1,21 @@
 // Every symbol on the site is dots on the same 11-wide grid, "#" for a dot, so new ones always match the rest.
 // Shorter drawings are centered in the square
 const drawings = {
-  // Projects
-  unreel: [
-    ".#########.",
-    ".#.......#.",
-    ".#.......#.",
-    ".#.#...#.#.",
-    ".#.......#.",
-    ".#.......#.",
-    ".#.#...#.#.",
-    ".#..###..#.",
-    ".#.......#.",
-    ".#.......#.",
-    ".#########.",
+  // Initials, for projects without an icon yet
+  B: [
+    "..######...",
+    "..##...##..",
+    "..##...##..",
+    "..##...##..",
+    "..######...",
+    "..##...##..",
+    "..##...##..",
+    "..##...##..",
+    "..######...",
   ],
-  microfit: [
+
+  // Features
+  dumbbell: [
     ".##.....##.",
     ".##.....##.",
     "###.....###",
@@ -25,19 +25,7 @@ const drawings = {
     ".##.....##.",
     ".##.....##.",
   ],
-  verses: [
-    ".####.####.",
-    "#....#....#",
-    "#.##.#.##.#",
-    "#....#....#",
-    "#.##.#.##.#",
-    "#....#....#",
-    "#.##.#.##.#",
-    "#....#....#",
-    "#.###.###.#",
-    "##...#...##",
-  ],
-  trivia: [
+  question: [
     "..######...",
     ".########..",
     ".##....##..",
@@ -49,7 +37,7 @@ const drawings = {
     "....##.....",
     "....##.....",
   ],
-  bahaiapps: [
+  apps: [
     "####...####",
     "####...####",
     "####...####",
@@ -62,56 +50,6 @@ const drawings = {
     "####....#..",
     "........#..",
   ],
-  quill: [
-    "........##.",
-    ".......####",
-    "......#.##.",
-    ".....#...#.",
-    "....#...#..",
-    "...#...#...",
-    "..#...#....",
-    ".#...#.....",
-    ".##.#......",
-    ".###.......",
-  ],
-  messagereminders: [
-    ".....#.....",
-    "...#####...",
-    "..#######..",
-    "..#######..",
-    "..#######..",
-    "..#######..",
-    ".#########.",
-    "###########",
-    "...........",
-    "....###....",
-  ],
-  latesttimes: [
-    "###########",
-    "#.........#",
-    "#.#######.#",
-    "#.........#",
-    "#.###.###.#",
-    "#.###.....#",
-    "#.###.###.#",
-    "#.........#",
-    "#.###.###.#",
-    "###########",
-  ],
-  job: [
-    "...#####...",
-    "...#...#...",
-    "###########",
-    "#.........#",
-    "#.........#",
-    "#####.#####",
-    "#....#....#",
-    "#.........#",
-    "#.........#",
-    "###########",
-  ],
-
-  // Features
   ban: [
     "...#####...",
     "..#.....#..",
@@ -288,7 +226,7 @@ const drawings = {
 export type SymbolName = keyof typeof drawings;
 
 // Each dot is a line of no length with round ends, so a whole symbol is one path
-function dots(name: SymbolName) {
+export function dots(name: SymbolName) {
   const rows = drawings[name];
   const top = (11 - rows.length) / 2;
   return rows
@@ -296,29 +234,11 @@ function dots(name: SymbolName) {
     .join("");
 }
 
-// Decorative: the words beside it always say what it stands for. The page's styles size it where 44 isn't right
-// `travels` is for a project's own symbol: going to another page that shows it too, it moves there instead of fading
-export function Dots({
-  name,
-  size = 44,
-  color = "currentColor",
-  travels = false,
-}: {
-  name: SymbolName;
-  size?: number;
-  color?: string;
-  travels?: boolean;
-}) {
+// Decorative: the words beside it always say what it stands for
+export function Dots({ name }: { name: SymbolName }) {
   return (
-    <svg
-      className="dots"
-      viewBox="0 0 11 11"
-      width={size}
-      height={size}
-      style={travels ? { viewTransitionName: `symbol-${name}` } : undefined}
-      aria-hidden="true"
-    >
-      <path d={dots(name)} fill="none" stroke={color} strokeWidth={0.84} strokeLinecap="round" />
+    <svg className="dots" viewBox="0 0 11 11" width={44} height={44} aria-hidden="true">
+      <path d={dots(name)} fill="none" stroke="currentColor" strokeWidth={0.84} strokeLinecap="round" />
     </svg>
   );
 }

@@ -10,7 +10,7 @@ export const alt =
 
 export default function Image() {
   return shotPreview({
-    symbol: "verses",
+    slug: "verses",
     title: post("verses").title,
     about: "How Verses learned to listen. An interview, written by Claude.",
     shot: { file: "verses-recite.png", width: 736, height: 1600, view: { y: 0.46 } },

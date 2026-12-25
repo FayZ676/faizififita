@@ -55,7 +55,7 @@ const features: Feature[] = [
   },
   {
     title: "Over 50 exercises",
-    symbol: "microfit",
+    symbol: "dumbbell",
     text: "From knee push-ups to pistol squats, each with a how-to video.",
   },
   {

@@ -10,7 +10,7 @@ export const alt =
 
 export default function Image() {
   return shotPreview({
-    symbol: "trivia",
+    slug: "trivia",
     title: post("trivia").title,
     about: "Bahá'í Daily Trivia, one week in. An interview, written by Claude.",
     shot: { file: "trivia-answered.png", width: 1600, height: 1135, view: { x: 0.25, y: 0.46, width: 0.5 } },

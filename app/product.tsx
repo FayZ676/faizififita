@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { Frame, type View } from "./frame";
 import { ArrowRightIcon } from "./icons";
-import { nextProject, project } from "./projects";
+import { ProjectIcon } from "./project-icon";
+import { nextProject, project, type Slug } from "./projects";
 import { Footer, Top } from "./site";
 import { Dots, type SymbolName } from "./symbols";
 import { Section, Where } from "./ui";
@@ -15,7 +16,7 @@ export function ProductPage({
   actions,
   children,
 }: {
-  slug: SymbolName;
+  slug: Slug;
   about: ReactNode;
   actions?: ReactNode;
   children: ReactNode;
@@ -27,7 +28,7 @@ export function ProductPage({
       <Top
         title={shown.name}
         tagline={shown.tagline}
-        symbol={slug}
+        project={shown}
         actions={
           <>
             {actions}
@@ -42,7 +43,7 @@ export function ProductPage({
         {children}
         <Section title="Next project">
           <a className="next" href={`/${next.slug}`}>
-            <Dots name={next.slug} color={next.color} travels />
+            <ProjectIcon project={next} />
             <span>
               <strong>{next.name}</strong>
               {next.tagline}
