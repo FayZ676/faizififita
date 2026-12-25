@@ -3,7 +3,7 @@
    own only in their icon.
 
    Spacing has one scale, so what belongs together sits together:
-   8 inside a thing, 16 between its parts, 24 between things, 48 between columns, 80 between sections */
+   8 inside a thing, 16 between its parts, 24 between things, 80 between sections */
 :root {
   color-scheme: light;
   --paper: #ffffff;
@@ -72,9 +72,9 @@ img {
   height: auto;
 }
 
-/* Everything lines up to the same two edges, close enough that half the width is a comfortable line to read */
+/* Everything lines up to the same two edges, close enough that the whole width is a comfortable line to read */
 .width {
-  max-width: 64rem;
+  max-width: 48rem;
   margin: 0 auto;
   padding-inline: 16px;
 }
@@ -181,6 +181,11 @@ button:focus-visible {
   height: 72px;
 }
 
+.nav h1 {
+  margin: 0;
+  font: inherit;
+}
+
 .wordmark {
   display: flex;
   align-items: center;
@@ -201,8 +206,10 @@ button:focus-visible {
 }
 
 .nav-links a {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   min-width: 44px;
   height: 44px;
   padding: 0 8px;
@@ -216,38 +223,31 @@ button:focus-visible {
 
 .hero {
   display: grid;
-  grid-template: "title" "about" "actions" / minmax(0, 1fr);
   gap: 24px;
   padding: 16px 0 40px;
-}
-
-.hero-title {
-  grid-area: title;
 }
 
 .hero h1 {
   display: flex;
   align-items: center;
   gap: 16px;
-  max-width: 15ch;
   font-size: clamp(2rem, 4.6vw, 3.5rem);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
-/* Beside an icon the name keeps the width it would have had alone */
-.hero h1:has(.project-icon) {
-  max-width: none;
-}
-
-.hero h1 .project-icon {
+.hero h1 :is(.project-icon, .dots) {
   width: 1em;
   height: 1em;
 }
 
+.hero h1 .dots {
+  color: var(--orange);
+}
+
 .hero-title > p {
-  max-width: 30ch;
   margin-top: 16px;
   font-size: 1.25rem;
   line-height: 1.4;
@@ -261,15 +261,8 @@ button:focus-visible {
 
 .hero .bio {
   display: grid;
-  grid-area: about;
   gap: 16px;
-  align-content: start;
-  max-width: 60ch;
-}
-
-.hero .actions {
-  grid-area: actions;
-  align-self: start;
+  font-size: 1.125rem;
 }
 
 .hero .button {
@@ -376,7 +369,7 @@ section[id] {
 
 .shots {
   display: grid;
-  gap: 40px 48px;
+  gap: 40px 24px;
 }
 
 .shots .frame {
@@ -406,7 +399,7 @@ section[id] {
 
 .more {
   display: grid;
-  column-gap: 48px;
+  column-gap: 24px;
 }
 
 .more li {
@@ -498,10 +491,9 @@ section[id] {
   text-underline-offset: 0.22em;
 }
 
-/* A post is one column at a reading width */
+/* A post reads at the size of its introduction */
 .post {
-  max-width: 68ch;
-  margin: 0 auto;
+  font-size: 1.125rem;
 }
 
 .post > p,
@@ -563,18 +555,20 @@ section[id] {
     grid-column: auto;
   }
 
-  .features {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    gap: 24px;
+  .features li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 24px;
+  }
+
+  .features .dots {
+    grid-row: span 2;
+    margin-bottom: 0;
   }
 
   .shots,
   .more {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .shots {
-    column-gap: 24px;
   }
 
   .more li:nth-child(2) {
@@ -587,20 +581,14 @@ section[id] {
   }
 }
 
-/* Room for the page's two columns */
+/* Room around the page */
 @media (min-width: 880px) {
   .width {
     padding-inline: 24px;
   }
 
   .hero {
-    grid-template: "title about" auto "actions about" 1fr / minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 48px;
     padding: 32px 0 56px;
-  }
-
-  .shots {
-    column-gap: 48px;
   }
 }
 

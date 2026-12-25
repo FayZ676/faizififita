@@ -5,19 +5,18 @@ import { projects } from "./projects";
 export { size };
 export const contentType = "image/png";
 export const dynamic = "force-static";
-export const alt = "Faizi Fifita: Building is my love language.";
+export const alt = "Faizi Fifita, above the icons of the apps and tools on this site.";
 
 export default async function Image() {
   const photo = await ogAsset("faizi.png");
 
   return preview(
     <div style={{ display: "flex", flexDirection: "column", gap: 56, width: "100%" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 24, fontSize: 32 }}>
-        <img src={photo} width={88} height={88} style={{ borderRadius: 44, border: "4px solid #ffffff" }} />
+      <div
+        style={{ display: "flex", alignItems: "center", gap: 40, fontSize: 96, fontWeight: 500, letterSpacing: -4 }}
+      >
+        <img src={photo} width={176} height={176} style={{ borderRadius: 88, border: "6px solid #ffffff" }} />
         Faizi Fifita
-      </div>
-      <div style={{ fontSize: 96, fontWeight: 500, lineHeight: 1.05, letterSpacing: -4, width: 900 }}>
-        Building is my love language.
       </div>
       <div style={{ display: "flex", justifyContent: "space-between" }}>
         {projects.map((project) => (

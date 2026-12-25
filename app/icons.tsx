@@ -102,6 +102,16 @@ export function ServerIcon(props: IconProps) {
   );
 }
 
+export function SpeechIcon(props: IconProps) {
+  return (
+    <Line {...props}>
+      <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      <path d="M8 8h8" />
+      <path d="M8 12h5" />
+    </Line>
+  );
+}
+
 export function ArrowRightIcon(props: IconProps) {
   return (
     <Line {...props}>

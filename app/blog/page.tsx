@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 export default function BlogPage() {
   return (
     <>
-      <Top section="blog" title="Blog" tagline="Interviews about what I build.">
+      <Top section="blog" symbol="speech" title="Blog" tagline="Interviews about what I build.">
         <p>
           For each piece, Claude interviews me about one of my projects, then writes it up. The quotes are mine, and the
           questions and the writing are Claude's.
