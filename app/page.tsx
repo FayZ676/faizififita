@@ -15,9 +15,8 @@ export default function Home() {
         }
       >
         <p>
-          <strong>I'm Faizi</strong>, a software engineer, husband, and dad of two boys. My day job is building AI tools
-          for banking and finance. Outside of work I build things to make my life and the lives of the people I care
-          about a little better.
+          Software engineer, husband, and dad of two boys. My day job is building AI tools for banking and finance.
+          Outside of work I build things to make my life and the lives of the people I care about a little better.
         </p>
       </Top>
 
