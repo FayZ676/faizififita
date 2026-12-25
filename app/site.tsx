@@ -47,7 +47,7 @@ export function Top({
         <div className="hero">
           <div className="hero-title">
             <h1>
-              {symbol && <Dots name={symbol} />}
+              {symbol && <Dots name={symbol} travels />}
               {title}
             </h1>
             {tagline && <p>{tagline}</p>}

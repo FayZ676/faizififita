@@ -42,7 +42,7 @@ export function ProductPage({
         {children}
         <Section title="Next project">
           <a className="next" href={`/${next.slug}`}>
-            <Dots name={next.slug} color={next.color} />
+            <Dots name={next.slug} color={next.color} travels />
             <span>
               <strong>{next.name}</strong>
               {next.tagline}

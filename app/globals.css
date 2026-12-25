@@ -12,6 +12,10 @@
   --line: #dcdcdc;
   --orange: #ff4a19;
   --on-orange: #1b0a04;
+  /* Movement starts quickly and settles gently: --fast to answer a touch, --slow when something opens */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --fast: 180ms;
+  --slow: 320ms;
 }
 
 *,
@@ -116,11 +120,17 @@ button:focus-visible {
   font-weight: 500;
   line-height: 1.4;
   text-decoration: none;
-  transition: opacity 150ms ease;
+  transition:
+    opacity var(--fast) var(--ease),
+    scale var(--fast) var(--ease);
 }
 
 .button:hover {
   opacity: 0.85;
+}
+
+.button:active {
+  scale: 0.97;
 }
 
 .button.secondary {
@@ -321,6 +331,7 @@ section[id] {
 .project-list > li {
   border-bottom: 1px solid var(--line);
   scroll-margin-top: 24px;
+  transition: background var(--slow) var(--ease);
 }
 
 .project-list > li[data-open="true"] {
@@ -342,6 +353,7 @@ section[id] {
   font-weight: 500;
   text-align: left;
   cursor: pointer;
+  transition: background var(--fast) var(--ease);
 }
 
 .project-list button:hover {
@@ -370,17 +382,44 @@ section[id] {
 
 .project-chevron {
   color: var(--quiet);
-  transition: transform 150ms ease;
+  transition: rotate var(--slow) var(--ease);
 }
 
+/* Closed details keep their place in the page at no height, so they can open smoothly. Hidden, they can't be reached
+   by keyboard or read out */
 .project-details {
-  display: none;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--slow) var(--ease),
+    opacity var(--slow) var(--ease),
+    visibility var(--slow);
 }
 
 [data-open="true"] > .project-details {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+
+.project-details > div {
   display: grid;
   gap: 16px;
-  padding: 0 16px 16px;
+  min-height: 0;
+  padding: 0 16px;
+  overflow: hidden;
+  transition: padding var(--slow) var(--ease);
+}
+
+[data-open="true"] > .project-details > div {
+  padding-bottom: 16px;
+}
+
+/* What waits beside the list until you pick a project. A phone opens projects in the list, so it has no need of it */
+.project-board {
+  display: none;
 }
 
 .project-foot {
@@ -459,7 +498,7 @@ section[id] {
   border-radius: 16px;
   color: var(--quiet);
   text-decoration: none;
-  transition: background 150ms ease;
+  transition: background var(--fast) var(--ease);
 }
 
 .next:hover {
@@ -626,27 +665,68 @@ section[id] {
   }
 
   /* The open project's details fill the other column, level with the top of the list */
-  .project-list {
+  .projects {
     position: relative;
+  }
+
+  .project-list {
     width: calc(50% - 24px);
   }
 
-  [data-open="true"] > .project-details {
+  .project-details,
+  .project-board {
     position: absolute;
     top: 0;
-    left: calc(100% + 48px);
-    width: 100%;
-    gap: 24px;
-    padding: 0;
+    left: calc(50% + 24px);
+    width: calc(50% - 24px);
+  }
+
+  /* In the same spot, the old one clears quickly and the new one follows, so the two are never read at once */
+  .project-details,
+  .project-board {
+    transition:
+      opacity 100ms linear,
+      visibility 100ms;
+  }
+
+  [data-open="true"] > .project-details,
+  .project-board[data-open="true"] {
+    transition: opacity var(--slow) var(--ease) 80ms;
   }
 
   .project-details {
+    grid-template-rows: 1fr;
+  }
+
+  .project-details > div,
+  [data-open="true"] > .project-details > div {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
+    gap: 24px;
+    padding: 0;
+    overflow: visible;
   }
 
   .project-details .frame {
     grid-column: 1 / -1;
+  }
+
+  .project-board {
+    display: grid;
+    gap: 24px;
+    color: var(--quiet);
+  }
+
+  .project-board[data-open="false"] {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .project-board .frame {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    place-items: center;
+    padding: 24px;
   }
 
   .project-where {
@@ -659,23 +739,121 @@ section[id] {
   }
 }
 
-/* On a phone the open row can be folded away, and its arrow turns to say so */
-@media (max-width: 879px) {
-  [data-open="true"][data-folded="false"] .project-chevron {
-    transform: rotate(180deg);
+[data-open="true"] .project-chevron {
+  rotate: 180deg;
+}
+
+/* Movement, for everyone who hasn't asked their device for less of it */
+@media (prefers-reduced-motion: no-preference) {
+  /* A symbol's dots grow in one breath when you point at what it belongs to, or open it */
+  @media (hover: hover) {
+    :is(.project-list button, .next, .features li):hover .dots path {
+      animation: dots var(--slow) var(--ease);
+      --from: 0.4;
+    }
   }
 
-  .project-list > li[data-folded="true"] {
-    background: none;
+  .project-list [data-open="true"] button .dots path {
+    animation: dots var(--slow) var(--ease);
+    --from: 0.4;
   }
 
-  [data-folded="true"] > .project-details {
-    display: none;
+  /* The waiting symbols arrive one after another */
+  .project-board .dots path {
+    animation: dots 480ms var(--ease) backwards;
+    animation-delay: calc(120ms + 60ms * var(--i, 0));
+  }
+
+  .project-board .dots:nth-child(2) {
+    --i: 1;
+  }
+  .project-board .dots:nth-child(3) {
+    --i: 2;
+  }
+  .project-board .dots:nth-child(4) {
+    --i: 3;
+  }
+  .project-board .dots:nth-child(5) {
+    --i: 4;
+  }
+  .project-board .dots:nth-child(6) {
+    --i: 5;
+  }
+  .project-board .dots:nth-child(7) {
+    --i: 6;
+  }
+  .project-board .dots:nth-child(8) {
+    --i: 7;
+  }
+  .project-board .dots:nth-child(9) {
+    --i: 8;
+  }
+
+  /* An arrow leans the way it takes you */
+  .post-card .icon,
+  .next .icon {
+    transition: translate var(--fast) var(--ease);
+  }
+
+  .post-card:hover .icon,
+  .next:hover .icon {
+    translate: 4px 0;
+  }
+
+  /* Pictures and tiles rise into place as you scroll to them, in browsers that can tie that to the scroll itself */
+  @supports (animation-timeline: view()) {
+    .shots li,
+    .features li,
+    .next {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+
+  /* One page flows into the next: the orange block changes height, a project's symbol moves to its new place, and the
+     rest fades */
+  @view-transition {
+    navigation: auto;
+  }
+
+  .top {
+    view-transition-name: top;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: var(--slow);
+    animation-timing-function: var(--ease);
+  }
+
+  ::view-transition-group(top) {
+    overflow: clip;
+    background: #ff4a19;
+  }
+
+  ::view-transition-old(top),
+  ::view-transition-new(top) {
+    height: 100%;
+    object-fit: none;
+    object-position: top;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+}
+
+@keyframes dots {
+  from {
+    stroke-width: var(--from, 0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
   }
 }

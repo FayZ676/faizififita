@@ -297,9 +297,27 @@ function dots(name: SymbolName) {
 }
 
 // Decorative: the words beside it always say what it stands for. The page's styles size it where 44 isn't right
-export function Dots({ name, size = 44, color = "currentColor" }: { name: SymbolName; size?: number; color?: string }) {
+// `travels` is for a project's own symbol: going to another page that shows it too, it moves there instead of fading
+export function Dots({
+  name,
+  size = 44,
+  color = "currentColor",
+  travels = false,
+}: {
+  name: SymbolName;
+  size?: number;
+  color?: string;
+  travels?: boolean;
+}) {
   return (
-    <svg className="dots" viewBox="0 0 11 11" width={size} height={size} aria-hidden="true">
+    <svg
+      className="dots"
+      viewBox="0 0 11 11"
+      width={size}
+      height={size}
+      style={travels ? { viewTransitionName: `symbol-${name}` } : undefined}
+      aria-hidden="true"
+    >
       <path d={dots(name)} fill="none" stroke={color} strokeWidth={0.84} strokeLinecap="round" />
     </svg>
   );
