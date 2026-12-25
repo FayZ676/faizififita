@@ -758,34 +758,69 @@ section[id] {
     --from: 0.4;
   }
 
-  /* The waiting symbols arrive one after another */
-  .project-board .dots path {
-    animation: dots 480ms var(--ease) backwards;
-    animation-delay: calc(120ms + 60ms * var(--i, 0));
+  /* As a page loads it arrives from the top down: what it's called, what it's about, what to do, then what's below */
+  .hero > *,
+  main > section:first-child > :is(h2, .shots),
+  .project-list h3,
+  .project-board > *,
+  .post {
+    animation: rise 640ms var(--ease) backwards;
+    animation-delay: var(--wait, 0ms);
   }
 
-  .project-board .dots:nth-child(2) {
+  .hero > .bio {
+    --wait: 100ms;
+  }
+
+  .hero > .actions {
+    --wait: 200ms;
+  }
+
+  main > section:first-child > *,
+  .post {
+    --wait: 300ms;
+  }
+
+  .project-board > * {
+    --wait: 340ms;
+  }
+
+  .project-list h3 {
+    --wait: calc(340ms + 50ms * var(--i, 0));
+  }
+
+  .hero h1 .dots path,
+  .project-board .dots path {
+    animation: dots 640ms var(--ease) backwards;
+  }
+
+  .project-board .dots path {
+    animation-delay: calc(440ms + 50ms * var(--i, 0));
+  }
+
+  /* Places in line, for the rows and the symbols beside them */
+  :is(.project-list > li, .project-board .dots):nth-child(2) {
     --i: 1;
   }
-  .project-board .dots:nth-child(3) {
+  :is(.project-list > li, .project-board .dots):nth-child(3) {
     --i: 2;
   }
-  .project-board .dots:nth-child(4) {
+  :is(.project-list > li, .project-board .dots):nth-child(4) {
     --i: 3;
   }
-  .project-board .dots:nth-child(5) {
+  :is(.project-list > li, .project-board .dots):nth-child(5) {
     --i: 4;
   }
-  .project-board .dots:nth-child(6) {
+  :is(.project-list > li, .project-board .dots):nth-child(6) {
     --i: 5;
   }
-  .project-board .dots:nth-child(7) {
+  :is(.project-list > li, .project-board .dots):nth-child(7) {
     --i: 6;
   }
-  .project-board .dots:nth-child(8) {
+  :is(.project-list > li, .project-board .dots):nth-child(8) {
     --i: 7;
   }
-  .project-board .dots:nth-child(9) {
+  :is(.project-list > li, .project-board .dots):nth-child(9) {
     --i: 8;
   }
 
@@ -800,15 +835,24 @@ section[id] {
     translate: 4px 0;
   }
 
-  /* Pictures and tiles rise into place as you scroll to them, in browsers that can tie that to the scroll itself */
-  @supports (animation-timeline: view()) {
-    .shots li,
-    .features li,
-    .next {
-      animation: rise linear backwards;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
+  /* Further down, things wait for you to reach them (reveal.tsx), and pictures fade in once they've loaded */
+  @media screen {
+    [data-reveal="waiting"] {
+      animation: none;
+      opacity: 0;
     }
+  }
+
+  [data-reveal="arrived"] {
+    animation: rise 640ms var(--ease) var(--wait) backwards;
+  }
+
+  .frame img {
+    transition: opacity 480ms var(--ease);
+  }
+
+  .frame img[data-loading] {
+    opacity: 0;
   }
 
   /* One page flows into the next: the orange block changes height, a project's symbol moves to its new place, and the

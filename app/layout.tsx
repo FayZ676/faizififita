@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Red_Hat_Mono } from "next/font/google";
+import { Reveal } from "./reveal";
 import "./globals.css";
 
 const mono = Red_Hat_Mono({ subsets: ["latin", "latin-ext"], style: ["normal", "italic"] });
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={mono.className}>
       <body>
         {children}
+        <Reveal />
         <Analytics />
       </body>
     </html>
