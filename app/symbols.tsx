@@ -248,7 +248,7 @@ export function dots(name: SymbolName) {
 // Decorative: the words beside it always say what it stands for
 export function Dots({ name }: { name: SymbolName }) {
   return (
-    <svg className="dots" viewBox="0 0 11 11" width={44} height={44} aria-hidden="true">
+    <svg className="dots" viewBox="0 0 11 11" aria-hidden="true">
       <path d={dots(name)} fill="none" stroke="currentColor" strokeWidth={0.84} strokeLinecap="round" />
     </svg>
   );

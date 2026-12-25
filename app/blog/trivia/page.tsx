@@ -35,7 +35,7 @@ export default function TriviaPost() {
       <p>
         The model was Wordle: one small puzzle a day, the same for everyone, and something you look forward to. That
         rhythm is what made the idea click. Bahá'ís are asked to read the Writings every day, and a daily game could
-        carry that habit "in a way that is fun and low stakes, but invites consistency."
+        carry that habit <i>"in a way that is fun and low stakes, but invites consistency."</i>
       </p>
       <p>
         Bahá'í Daily Trivia launched on October 24. Every day brings five questions: two easy, two medium and one hard.
@@ -53,10 +53,10 @@ export default function TriviaPost() {
       </blockquote>
       <p>
         Faizi figured the first thing a player would wonder is where an answer comes from, whether to learn more or to
-        fact-check the game, "both of which they should be able to do." So on launch day, every question written from
-        memory came out. Only nine survived, the ones tied to a specific paragraph in the Bahá'í Reference Library, and
-        from then on every answer has linked to the paragraph it comes from. Because all of it is public, players can
-        also keep the game honest.
+        fact-check the game, <i>"both of which they should be able to do."</i> So on launch day, every question written
+        from memory came out. Only nine survived, the ones tied to a specific paragraph in the Bahá'í Reference Library,
+        and from then on every answer has linked to the paragraph it comes from. Because all of it is public, players
+        can also keep the game honest.
       </p>
       <p>
         About a week in, a player in New Zealand wrote in. They liked that the answers tie back to the text, but they
@@ -95,8 +95,9 @@ export default function TriviaPost() {
 
       <h2>How 550 questions get written</h2>
       <p>
-        The nine questions of launch day became more than 550 within two days. AI writes them. "I just feel like it'll
-        make better questions than I would," Faizi says, "and it certainly will make them faster."
+        The nine questions of launch day became more than 550 within two days. AI writes them.{" "}
+        <i>"I just feel like it'll make better questions than I would,"</i> Faizi says,{" "}
+        <i>"and it certainly will make them faster."</i>
       </p>
       <p>
         The AI is restricted to the Bahá'í Reference Library, so it can draw only on verified texts and nothing that
@@ -108,8 +109,8 @@ export default function TriviaPost() {
       </blockquote>
       <p>
         The check comes afterwards, in the open. Every answer is public and linked to its sentence, and the site's
-        footer leads to Faizi's website and email. "If anything does go wrong," Faizi hopes, people will say so. So far,
-        no one has reported a mistake.
+        footer leads to Faizi's website and email. <i>"If anything does go wrong,"</i> Faizi hopes, people will say so.
+        So far, no one has reported a mistake.
       </p>
 
       <h2>Playing together</h2>
@@ -122,10 +123,10 @@ export default function TriviaPost() {
       </p>
       <blockquote>You can play it in a group, but really it's still a single-player experience.</blockquote>
       <p>
-        So on October 31 came Guess What?, which Faizi calls "the inverse of the trivia game." Instead of answering a
-        question, players work backwards from clues, hardest first, to the answer. It borrows from Kahoot and Jackbox: a
-        host opens a room, everyone joins on their own phone, and the sooner you guess right, the more you score. Faizi
-        and Faizi's wife played the first game together and liked it, and in a rush, Faizi shipped it.
+        So on October 31 came Guess What?, which Faizi calls <i>"the inverse of the trivia game."</i> Instead of
+        answering a question, players work backwards from clues, hardest first, to the answer. It borrows from Kahoot
+        and Jackbox: a host opens a room, everyone joins on their own phone, and the sooner you guess right, the more
+        you score. Faizi and Faizi's wife played the first game together and liked it, and in a rush, Faizi shipped it.
       </p>
       <p>
         That same night, a friend who'd tried it with friends wrote in. The clues came too fast, and one player's iPad
@@ -143,9 +144,11 @@ export default function TriviaPost() {
         number of times with this game.
       </blockquote>
       <p>
-        For month two there are no big plans. Faizi has stopped looking for groups to share it with. "I think it's going
-        to be one of those things that just needs to spread by word of mouth. I want to see what its natural growth
-        pattern is."
+        For month two there are no big plans. Faizi has stopped looking for groups to share it with.{" "}
+        <i>
+          "I think it's going to be one of those things that just needs to spread by word of mouth. I want to see what
+          its natural growth pattern is."
+        </i>
       </p>
 
       <h2>Three words</h2>

@@ -1,23 +1,8 @@
-/* One light color scheme: white, soft gray, ink, a pale peach to open each page, and the
-   orange behind Faizi's photo for what matters most there. Projects bring a color of their
-   own only in their icon.
+/* The site's one stylesheet. Its colors, sizes, spacing and timing are variables from theme.ts. What several things share
+   is said once, under "Shared looks"; below that, each part of the site says only what is its own */
 
-   Spacing has one scale, so what belongs together sits together:
-   8 inside a thing, 16 between its parts, 24 between things, 80 between sections */
 :root {
   color-scheme: light;
-  --paper: #ffffff;
-  --plate: #f3f3f3;
-  --ink: #161616;
-  --quiet: #5c5c5c;
-  --line: #dcdcdc;
-  --peach: #fff0ea;
-  --orange: #ff4a19;
-  --on-orange: #1b0a04;
-  /* Movement starts quickly and settles gently: --fast to answer a touch, --slow when something arrives */
-  --ease: cubic-bezier(0.2, 0, 0, 1);
-  --fast: 180ms;
-  --slow: 320ms;
 }
 
 *,
@@ -34,7 +19,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-size: 1rem;
+  font-size: var(--text-body);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -54,15 +39,15 @@ ul {
 }
 
 h2 {
-  margin-bottom: 24px;
-  font-size: 1.5rem;
-  font-weight: 500;
+  margin-bottom: var(--space-things);
+  color: var(--deep-orange);
+  font-size: var(--text-large);
+  font-weight: var(--weight-heading);
   line-height: 1.2;
 }
 
 h3 {
-  font-size: 1.125rem;
-  font-weight: 500;
+  font-size: var(--text-large);
   line-height: 1.35;
 }
 
@@ -72,11 +57,11 @@ img {
   height: auto;
 }
 
-/* Everything lines up to the same two edges, close enough that the whole width is a comfortable line to read */
+/* Everything lines up to the same two edges */
 .width {
-  max-width: 48rem;
+  max-width: var(--size-page);
   margin: 0 auto;
-  padding-inline: 16px;
+  padding-inline: var(--space-parts);
 }
 
 /* Icons sit on the text's centerline and take its color */
@@ -86,17 +71,85 @@ img {
   height: 20px;
 }
 
-.dots {
-  display: block;
-  flex: none;
-}
-
-/* Every project's icon has an app icon's corners, and an edge so the pale ones show on white */
+.dots,
 .project-icon {
   display: block;
   flex: none;
-  border-radius: 22.5%;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1);
+  width: var(--size-mark);
+  height: var(--size-mark);
+}
+
+.project-icon {
+  border-radius: var(--corner-icon);
+  box-shadow: 0 0 0 1px var(--edge);
+}
+
+/* Shared looks */
+
+/* Words that support others */
+.hero :is(.dates, .where, .note),
+.project-list p,
+.project-where,
+.shots p,
+.features p,
+.more + .note,
+.next,
+.post-card time,
+.footer {
+  color: var(--quiet);
+}
+
+/* The names of things */
+h3,
+.next strong,
+.wordmark {
+  font-weight: var(--weight-name);
+}
+
+/* The smallest words: labels, dates and notes */
+.where,
+.note,
+.snippet,
+.project-where,
+.post-card time,
+.footer {
+  font-size: var(--text-small);
+}
+
+/* Cards */
+.features li,
+.next,
+.post-card,
+.post > blockquote {
+  padding: var(--space-things);
+  border-radius: var(--corner-card);
+}
+
+.features li,
+.post-card {
+  background: var(--plate);
+}
+
+/* Rows between lines */
+.project-list li,
+.more li {
+  border-bottom: 1px solid var(--line);
+}
+
+/* Whole rows and cards you can press */
+.project-list a,
+.next {
+  text-decoration: none;
+  transition: background var(--fast) var(--ease);
+}
+
+:is(.project-list a, .next):hover {
+  background: var(--plate);
+}
+
+/* Pointing at one underlines its name, as every link's words are */
+:is(.project-list a, .next, .post-card):hover :is(h3, strong) {
+  text-decoration: underline 1px;
 }
 
 /* Links */
@@ -120,11 +173,11 @@ button:focus-visible {
 .button {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-inside);
   min-height: 48px;
-  padding: 8px 24px;
+  padding: var(--space-inside) var(--space-things);
   border: 1px solid var(--ink);
-  border-radius: 12px;
+  border-radius: var(--corner-button);
   background: var(--ink);
   color: var(--paper);
   line-height: 1.4;
@@ -151,20 +204,15 @@ button:focus-visible {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-parts);
 }
 
 /* What a project runs on */
 .where {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.875rem;
+  gap: var(--space-inside);
   line-height: 1.4;
-}
-
-.note {
-  font-size: 0.875rem;
 }
 
 /* The pale peach block every page opens with */
@@ -195,43 +243,42 @@ button:focus-visible {
 }
 
 .wordmark img {
-  width: 44px;
+  width: var(--size-mark);
   border: 2px solid var(--paper);
   border-radius: 50%;
 }
 
 .nav-links {
   display: flex;
-  gap: 16px;
+  gap: var(--space-parts);
 }
 
 .nav-links a {
   display: grid;
   place-items: center;
-  min-width: 44px;
-  height: 44px;
-  text-decoration: none;
+  min-width: var(--size-touch);
+  height: var(--size-touch);
 }
 
-.nav-links a:hover,
+/* The part of the site you're in */
 .nav-links a[aria-current="page"] {
-  text-decoration: underline;
+  text-decoration-thickness: 3px;
 }
 
 .hero {
   display: grid;
-  gap: 24px;
-  padding: 16px 0 40px;
+  gap: var(--space-things);
+  padding: var(--space-parts) 0 40px;
 }
 
 .hero h1 {
   display: flex;
   align-items: center;
-  gap: 16px;
-  font-size: clamp(2rem, 4.6vw, 3.5rem);
-  font-weight: 500;
+  gap: var(--space-parts);
+  font-size: var(--text-title);
+  font-weight: var(--weight-heading);
   line-height: 1.1;
-  letter-spacing: -0.045em;
+  letter-spacing: var(--title-tracking);
   text-wrap: balance;
 }
 
@@ -245,21 +292,22 @@ button:focus-visible {
 }
 
 .hero-title > p {
-  margin-top: 16px;
-  font-size: 1.25rem;
+  margin-top: var(--space-parts);
+  font-size: var(--text-large);
+  font-weight: var(--weight-heading);
   line-height: 1.4;
   text-wrap: balance;
 }
 
 .hero-title .dates {
-  font-size: 1rem;
+  font-size: var(--text-body);
   font-weight: 400;
 }
 
 .hero .bio {
   display: grid;
-  gap: 16px;
-  font-size: 1.125rem;
+  gap: var(--space-parts);
+  font-size: var(--text-large);
 }
 
 .hero .button {
@@ -275,10 +323,9 @@ button:focus-visible {
 
 /* A line to copy, like /job's install prompt */
 .snippet {
-  padding: 16px;
+  padding: var(--space-parts);
   border: 1px solid var(--on-orange);
-  border-radius: 12px;
-  font-size: 0.875rem;
+  border-radius: var(--corner-button);
   overflow-wrap: anywhere;
 }
 
@@ -289,22 +336,22 @@ main {
 }
 
 section + section {
-  margin-top: 80px;
+  margin-top: var(--space-sections);
 }
 
 section[id] {
-  scroll-margin-top: 24px;
+  scroll-margin-top: var(--space-things);
 }
 
 .lead {
-  margin-bottom: 24px;
+  margin-bottom: var(--space-things);
 }
 
 /* The one frame every screenshot sits in */
 .frame {
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  border-radius: 16px;
+  border-radius: var(--corner-card);
   background: var(--plate);
   /* Drawn over the picture, so its edge shows on white screenshots too */
   position: relative;
@@ -314,7 +361,7 @@ section[id] {
   content: "";
   position: absolute;
   inset: 0;
-  border: 1px solid rgb(0 0 0 / 0.14);
+  border: 1px solid var(--edge);
   border-radius: inherit;
 }
 
@@ -329,82 +376,61 @@ section[id] {
 }
 
 .project-list li {
-  border-bottom: 1px solid var(--line);
-  scroll-margin-top: 24px;
+  scroll-margin-top: var(--space-things);
 }
 
 .project-list a {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 8px 16px;
-  padding: 16px;
-  text-decoration: none;
-  transition: background var(--fast) var(--ease);
-}
-
-.project-list a:hover {
-  background: var(--plate);
+  gap: var(--space-inside) var(--space-parts);
+  padding: var(--space-parts);
 }
 
 .project-list a:focus-visible {
   outline-offset: -2px;
 }
 
-.project-list p,
-.project-where {
-  color: var(--quiet);
-}
-
 /* Under the words on a phone, at the end of the row where there's room */
 .project-where {
   grid-column: 2;
-  font-size: 0.875rem;
 }
 
 /* A project's page */
 
 .shots {
   display: grid;
-  gap: 40px 24px;
+  gap: 40px var(--space-things);
 }
 
 .shots .frame {
-  margin-bottom: 24px;
+  margin-bottom: var(--space-things);
 }
 
 .shots p,
 .features p {
-  margin-top: 8px;
-  color: var(--quiet);
+  margin-top: var(--space-inside);
 }
 
 .features {
   display: grid;
-  gap: 16px;
-}
-
-.features li {
-  padding: 24px;
-  border-radius: 16px;
-  background: var(--plate);
+  gap: var(--space-parts);
 }
 
 .features .dots {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-parts);
 }
 
 .more {
   display: grid;
-  column-gap: 24px;
+  column-gap: var(--space-things);
 }
 
 .more li {
   display: flex;
   align-items: center;
   min-height: 60px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
+  padding: var(--space-inside) 0;
   line-height: 1.4;
 }
 
@@ -414,24 +440,14 @@ section[id] {
 
 .more + .note {
   max-width: 80ch;
-  margin-top: 24px;
-  color: var(--quiet);
+  margin-top: var(--space-things);
 }
 
 .next {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 24px;
+  gap: var(--space-parts);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  color: var(--quiet);
-  text-decoration: none;
-  transition: background var(--fast) var(--ease);
-}
-
-.next:hover {
-  background: var(--plate);
 }
 
 .next span {
@@ -441,8 +457,7 @@ section[id] {
 .next strong {
   display: block;
   color: var(--ink);
-  font-size: 1.125rem;
-  font-weight: 500;
+  font-size: var(--text-large);
 }
 
 .next .icon {
@@ -455,7 +470,7 @@ section[id] {
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
-  border-radius: 16px;
+  border-radius: var(--corner-card);
 }
 
 /* Blog */
@@ -463,50 +478,34 @@ section[id] {
 .post-card {
   display: block;
   height: 100%;
-  padding: 24px;
-  border-radius: 16px;
-  background: var(--plate);
   text-decoration: none;
-}
-
-.post-card time {
-  color: var(--quiet);
-  font-size: 0.875rem;
 }
 
 .post-card h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-top: 8px;
-}
-
-.post-card:hover h3 {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
+  gap: var(--space-parts);
+  margin-top: var(--space-inside);
 }
 
 /* A post reads at the size of its introduction */
 .post {
-  font-size: 1.125rem;
+  font-size: var(--text-large);
 }
 
 .post > p,
 .post > blockquote {
-  margin: 0 0 24px;
+  margin: 0 0 var(--space-things);
 }
 
 .post > h2 {
-  margin: 56px 0 16px;
+  margin: 56px 0 var(--space-parts);
 }
 
 /* Faizi's own words, set apart from the telling */
 .post > blockquote {
-  padding: 24px;
-  border-radius: 16px;
-  background: var(--plate);
+  background: var(--peach);
 }
 
 .post > .actions {
@@ -520,26 +519,19 @@ section[id] {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0 24px;
-  padding-block: 24px;
-  color: var(--quiet);
-  font-size: 0.875rem;
+  gap: 0 var(--space-things);
+  padding-block: var(--space-things);
 }
 
 .footer-links {
   display: flex;
-  gap: 24px;
+  gap: var(--space-things);
 }
 
 .footer-links a {
   display: flex;
   align-items: center;
-  height: 44px;
-  text-decoration: none;
-}
-
-.footer-links a:hover {
-  text-decoration: underline;
+  height: var(--size-touch);
 }
 
 /* Room for tiles side by side */
@@ -555,7 +547,7 @@ section[id] {
   .features li {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 24px;
+    column-gap: var(--space-things);
   }
 
   .features .dots {
@@ -581,7 +573,7 @@ section[id] {
 /* Room around the page */
 @media (min-width: 880px) {
   .width {
-    padding-inline: 24px;
+    padding-inline: var(--space-things);
   }
 
   .hero {
@@ -604,7 +596,7 @@ section[id] {
   main > section:first-child > :is(h2, .shots),
   :where(.project-list) a,
   .post {
-    animation: rise 640ms var(--ease) backwards;
+    animation: rise var(--arrive) var(--ease) backwards;
     animation-delay: var(--wait, 0ms);
   }
 
@@ -622,33 +614,8 @@ section[id] {
   }
 
   :where(.project-list) a {
-    --wait: calc(340ms + 50ms * var(--i, 0));
-  }
-
-  /* Places in line, for the rows */
-  .project-list > li:nth-child(2) {
-    --i: 1;
-  }
-  .project-list > li:nth-child(3) {
-    --i: 2;
-  }
-  .project-list > li:nth-child(4) {
-    --i: 3;
-  }
-  .project-list > li:nth-child(5) {
-    --i: 4;
-  }
-  .project-list > li:nth-child(6) {
-    --i: 5;
-  }
-  .project-list > li:nth-child(7) {
-    --i: 6;
-  }
-  .project-list > li:nth-child(8) {
-    --i: 7;
-  }
-  .project-list > li:nth-child(9) {
-    --i: 8;
+    /* --place is its place in the list, from project-list.tsx */
+    --wait: calc(340ms + 50ms * var(--place));
   }
 
   /* An arrow leans the way it takes you */
@@ -671,7 +638,7 @@ section[id] {
   }
 
   [data-reveal="arrived"] {
-    animation: rise 640ms var(--ease) var(--wait) backwards;
+    animation: rise var(--arrive) var(--ease) var(--wait) backwards;
   }
 
   .frame img {
@@ -699,7 +666,7 @@ section[id] {
 
   ::view-transition-group(top) {
     overflow: clip;
-    background: #fff0ea;
+    background: var(--peach);
   }
 
   ::view-transition-old(top),

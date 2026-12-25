@@ -36,8 +36,8 @@ export default function VersesPost() {
         finding the motivation to try.
       </p>
       <p>
-        "I think there's a better way to do this," Faizi remembers thinking. As a software engineer, Faizi could build
-        it.
+        <i>"I think there's a better way to do this,"</i> Faizi remembers thinking. As a software engineer, Faizi could
+        build it.
       </p>
 
       <h2>One afternoon, and four months</h2>
@@ -58,9 +58,9 @@ export default function VersesPost() {
       <p>
         That lasted the whole four months. What made it worse was another app on the App Store, Corazon, made by another
         Bahá'í for memorizing prayers. It felt more polished, and for most of Verses' life Faizi tried to match it
-        without working out how. Using it more showed that it had problems too. "It wasn't perfect, but it was a sign to
-        me that there was room for improvement," Faizi says. "That was kind of the seed that was planted in my mind that
-        I can do better."
+        without working out how. Using it more showed that it had problems too.{" "}
+        <i>"It wasn't perfect, but it was a sign to me that there was room for improvement,"</i> Faizi says.{" "}
+        <i>"That was kind of the seed that was planted in my mind that I can do better."</i>
       </p>
 
       <h2>The problem was the transcript</h2>
@@ -71,8 +71,8 @@ export default function VersesPost() {
       <p>
         Speech transcribers are trained on everyday speech, the kind people use with each other all day. Prayers aren't
         everyday speech. They're full of archaic and formal words nobody says in conversation. So even when Faizi said a
-        line exactly right, many times over, the transcriber wrote down something else, and Verses marked it wrong. "The
-        impact of this was that the app just felt super buggy."
+        line exactly right, many times over, the transcriber wrote down something else, and Verses marked it wrong.{" "}
+        <i>"The impact of this was that the app just felt super buggy."</i>
       </p>
       <p>
         The fix was to stop transcribing. Verses didn't need to know what you said, because it already knew what you
@@ -102,8 +102,9 @@ export default function VersesPost() {
       </p>
       <p>
         Faizi took a page from iA Writer, a favorite writing app known for getting everything out of the way of the
-        words. In Verses 2.0, when you tap Recite, everything fades except the prayer. "You can really just focus on the
-        words." Plenty of other things got simpler too, but that's the heart of it.
+        words. In Verses 2.0, when you tap Recite, everything fades except the prayer.{" "}
+        <i>"You can really just focus on the words."</i> Plenty of other things got simpler too, but that's the heart of
+        it.
       </p>
 
       <h2>Any prayer</h2>
@@ -119,19 +120,19 @@ export default function VersesPost() {
       </blockquote>
       <p>
         Verses has about 100 downloads so far. People have been supportive, and they like the interface. They haven't
-        trusted the old recitation feature, and Faizi doesn't blame them: "I 100% own that and agree with that. I felt
-        that exact same way."
+        trusted the old recitation feature, and Faizi doesn't blame them:{" "}
+        <i>"I 100% own that and agree with that. I felt that exact same way."</i>
       </p>
       <p>
-        Verses 2.0 is out now on the <a href={versesAppStore}>App Store</a>. In Faizi's words, it's the Verses "that I
-        wanted to release all along."
+        Verses 2.0 is out now on the <a href={versesAppStore}>App Store</a>. In Faizi's words, it's the Verses{" "}
+        <i>"that I wanted to release all along."</i>
       </p>
       <p>An Android version is built too, and Faizi is working on getting it onto the Play Store.</p>
 
       <h2>For the youth</h2>
       <p>
-        Through every version, one group stayed at the front of Faizi's mind. "Really, they are the people that I am
-        building Verses for. It's for the youth."
+        Through every version, one group stayed at the front of Faizi's mind.{" "}
+        <i>"Really, they are the people that I am building Verses for. It's for the youth."</i>
       </p>
       <p>And to a young Bahá'í who feels that same barrier, Faizi says this:</p>
       <blockquote>

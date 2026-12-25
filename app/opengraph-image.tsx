@@ -1,6 +1,7 @@
 import { ogAsset, size } from "./_og/og";
-import { preview, PreviewIcon } from "./_og/preview";
+import { ogTitle, preview, PreviewIcon } from "./_og/preview";
 import { projects } from "./projects";
+import { colors } from "./theme";
 
 export { size };
 export const contentType = "image/png";
@@ -12,10 +13,8 @@ export default async function Image() {
 
   return preview(
     <div style={{ display: "flex", flexDirection: "column", gap: 56, width: "100%" }}>
-      <div
-        style={{ display: "flex", alignItems: "center", gap: 40, fontSize: 96, fontWeight: 500, letterSpacing: -4 }}
-      >
-        <img src={photo} width={176} height={176} style={{ borderRadius: 88, border: "6px solid #ffffff" }} />
+      <div style={{ display: "flex", alignItems: "center", gap: 40, ...ogTitle(96) }}>
+        <img src={photo} width={176} height={176} style={{ borderRadius: 88, border: `6px solid ${colors.paper}` }} />
         Faizi Fifita
       </div>
       <div style={{ display: "flex", justifyContent: "space-between" }}>

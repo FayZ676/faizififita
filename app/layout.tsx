@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Red_Hat_Mono } from "next/font/google";
-import { colors } from "./colors";
 import { Reveal } from "./reveal";
+import { colors, cssVariables } from "./theme";
 import "./globals.css";
 
 const mono = Red_Hat_Mono({ subsets: ["latin", "latin-ext"], style: ["normal", "italic"] });
@@ -24,7 +24,7 @@ export const viewport: Viewport = { colorScheme: "light", themeColor: colors.pea
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={mono.className}>
+    <html lang="en" className={mono.className} style={cssVariables}>
       <body>
         {children}
         <Reveal />

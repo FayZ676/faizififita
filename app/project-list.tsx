@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ProjectIcon } from "./project-icon";
 import { projects } from "./projects";
 
@@ -5,8 +6,8 @@ import { projects } from "./projects";
 export function ProjectList() {
   return (
     <ul className="project-list">
-      {projects.map((project) => (
-        <li key={project.slug} id={project.slug}>
+      {projects.map((project, i) => (
+        <li key={project.slug} id={project.slug} style={{ "--place": i } as CSSProperties}>
           <a href={`/${project.slug}`}>
             <ProjectIcon project={project} />
             <div>
