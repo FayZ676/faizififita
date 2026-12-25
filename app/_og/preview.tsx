@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import type { ReactNode } from "react";
+import { colors } from "../colors";
 import type { View } from "../frame";
 import { project } from "../projects";
 import { Dots, type SymbolName } from "../symbols";
@@ -10,7 +11,7 @@ export type OgShot = { file: string; width: number; height: number; view: View }
 
 const frame = { width: 512, height: 384 };
 
-// Every link preview opens in the site's orange, in its font
+// Every link preview opens as the pages do, in pale peach and the site's font
 export async function preview(children: ReactNode) {
   return new ImageResponse(
     <div
@@ -20,8 +21,8 @@ export async function preview(children: ReactNode) {
         display: "flex",
         alignItems: "center",
         padding: "0 72px",
-        background: "#ff4a19",
-        color: "#1b0a04",
+        background: colors.peach,
+        color: colors.onOrange,
         fontFamily: "Red Hat Mono",
       }}
     >
@@ -50,7 +51,7 @@ export async function shotPreview({
   return preview(
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 24, width: 496 }}>
-        <Dots name={symbol} size={88} color="#1b0a04" />
+        <Dots name={symbol} size={88} color={colors.orange} />
         <div style={{ fontSize: 60, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2.5 }}>{title}</div>
         <div style={{ fontSize: 28, lineHeight: 1.4 }}>{about}</div>
       </div>
@@ -69,6 +70,16 @@ export async function shotPreview({
           width={width}
           height={height}
           style={{ position: "absolute", left: -x * width, top: -y * height }}
+        />
+        <div
+          style={{
+            ...frame,
+            position: "absolute",
+            top: 0,
+            left: 0,
+            borderRadius: 24,
+            border: "2px solid rgba(0, 0, 0, 0.12)",
+          }}
         />
       </div>
     </div>,

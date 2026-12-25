@@ -1,4 +1,5 @@
-/* One light color scheme: white, soft gray, ink, and the orange behind Faizi's photo. Projects bring a color of their
+/* One light color scheme: white, soft gray, ink, a pale peach to open each page, and the
+   orange behind Faizi's photo for what matters most there. Projects bring a color of their
    own only to their symbol.
 
    Spacing has one scale, so what belongs together sits together:
@@ -10,6 +11,7 @@
   --ink: #161616;
   --quiet: #5c5c5c;
   --line: #dcdcdc;
+  --peach: #fff0ea;
   --orange: #ff4a19;
   --on-orange: #1b0a04;
   /* Movement starts quickly and settles gently: --fast to answer a touch, --slow when something opens */
@@ -158,10 +160,10 @@ button:focus-visible {
   font-size: 0.875rem;
 }
 
-/* The orange block every page opens with */
+/* The pale peach block every page opens with */
 
 .top {
-  background: var(--orange);
+  background: var(--peach);
   color: var(--on-orange);
 }
 
@@ -236,6 +238,7 @@ button:focus-visible {
 .hero h1 .dots {
   width: 1em;
   height: 1em;
+  color: var(--orange);
 }
 
 .hero-title > p {
@@ -269,8 +272,11 @@ button:focus-visible {
   border-color: var(--on-orange);
 }
 
+/* The one thing to do on the page is the one thing in full orange */
 .hero .button:not(.secondary) {
-  background: var(--on-orange);
+  border-color: var(--orange);
+  background: var(--orange);
+  color: var(--on-orange);
 }
 
 /* A line to copy, like /job's install prompt */
@@ -855,7 +861,7 @@ section[id] {
     opacity: 0;
   }
 
-  /* One page flows into the next: the orange block changes height, a project's symbol moves to its new place, and the
+  /* One page flows into the next: the peach block changes height, a project's symbol moves to its new place, and the
      rest fades */
   @view-transition {
     navigation: auto;
@@ -872,7 +878,7 @@ section[id] {
 
   ::view-transition-group(top) {
     overflow: clip;
-    background: #ff4a19;
+    background: #fff0ea;
   }
 
   ::view-transition-old(top),

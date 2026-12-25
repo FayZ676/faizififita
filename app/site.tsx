@@ -8,7 +8,7 @@ const social = [
   { label: "YouTube", href: "https://www.youtube.com/@faizif5a", icon: YouTubeIcon },
 ];
 
-// The orange block every page opens with: Faizi's name and photo and the links, then the page's title, what it's about
+// The pale peach block every page opens with: Faizi's name and photo and the links, then the page's title, what it's about
 // and anything to do there. `section` marks the part of the site you're in
 export function Top({
   section,

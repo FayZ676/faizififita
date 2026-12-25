@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Red_Hat_Mono } from "next/font/google";
+import { colors } from "./colors";
 import { Reveal } from "./reveal";
 import "./globals.css";
 
@@ -18,8 +19,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-// The site is light everywhere, with the browser's own bar in the orange the pages open with
-export const viewport: Viewport = { colorScheme: "light", themeColor: "#ff4a19" };
+// The site is light everywhere, with the browser's own bar in the peach the pages open with
+export const viewport: Viewport = { colorScheme: "light", themeColor: colors.peach };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

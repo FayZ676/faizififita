@@ -22,7 +22,7 @@ export default async function Image() {
       </div>
       <div style={{ display: "flex", justifyContent: "space-between" }}>
         {projects.map((project) => (
-          <Dots key={project.slug} name={project.slug} size={72} color="#1b0a04" />
+          <Dots key={project.slug} name={project.slug} size={72} color={project.color} />
         ))}
       </div>
     </div>,
