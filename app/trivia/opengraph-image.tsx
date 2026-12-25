@@ -1,5 +1,5 @@
 import { size } from "../_og/og";
-import { productImage } from "../_og/product-image";
+import { productPreview } from "../_og/preview";
 
 export { size };
 export const contentType = "image/png";
@@ -7,12 +7,10 @@ export const dynamic = "force-static";
 export const alt = "Bahá'í Daily Trivia, a daily trivia game, with a question answered and the passage it comes from.";
 
 export default function Image() {
-  return productImage({
-    icon: "trivia-icon.svg",
-    shot: "trivia-answered.png",
-    desktop: true,
-    name: "Trivia",
-    tagline: "Learn the Faith, five questions a day.",
-    platforms: "A daily Bahá'í trivia game",
+  return productPreview("trivia", {
+    file: "trivia-answered.png",
+    width: 1600,
+    height: 1135,
+    view: { x: 0.25, y: 0.46, width: 0.5 },
   });
 }

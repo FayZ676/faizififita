@@ -10,3 +10,17 @@ export async function ogAsset(name: string) {
   const type = extname(name) === ".svg" ? "image/svg+xml" : "image/png";
   return `data:${type};base64,${data.toString("base64")}`;
 }
+
+const font = (file: string) => readFile(join(process.cwd(), "app/_og", file));
+
+// next/og can't read the site's own web font, so the previews carry copies of the two weights they use
+export async function ogOptions() {
+  const [regular, semibold] = await Promise.all([font("RedHatMono-Regular.ttf"), font("RedHatMono-SemiBold.ttf")]);
+  return {
+    ...size,
+    fonts: [
+      { name: "Red Hat Mono", data: regular, weight: 400 as const },
+      { name: "Red Hat Mono", data: semibold, weight: 600 as const },
+    ],
+  };
+}

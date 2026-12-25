@@ -1,30 +1,17 @@
-/* Neutral and monochrome: the primary action is solid ink, everything else is hairlines and gray.
-   The orange behind Faizi's profile photo is a small accent, only where you're pointing: hovered links,
-   focus rings, selected text. Each project card swaps in its own project's color, and fills its buttons with it */
-:root {
-  color-scheme: light dark;
-  --paper: #ffffff;
-  --plate: #f5f5f7;
-  --ink: #000000;
-  --quiet: #6e6e73;
-  --line: rgb(0 0 0 / 0.08);
-  --line-strong: rgb(0 0 0 / 0.16);
-  --glass: rgb(255 255 255 / 0.8);
-  --on-ink: #ffffff;
-  --accent: #ff4a19;
-}
+/* One light color scheme: white, soft gray, ink, and the orange behind Faizi's photo. Projects bring a color of their
+   own only to their symbol.
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #000000;
-    --plate: #161617;
-    --ink: #f5f5f7;
-    --quiet: #8e8e93;
-    --line: rgb(255 255 255 / 0.1);
-    --line-strong: rgb(255 255 255 / 0.2);
-    --on-ink: #000000;
-    --glass: rgb(0 0 0 / 0.75);
-  }
+   Spacing has one scale, so what belongs together sits together:
+   8 inside a thing, 16 between its parts, 24 between things, 48 between columns, 80 between sections */
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --plate: #f3f3f3;
+  --ink: #161616;
+  --quiet: #5c5c5c;
+  --line: #dcdcdc;
+  --orange: #ff4a19;
+  --on-orange: #1b0a04;
 }
 
 *,
@@ -33,17 +20,16 @@
   box-sizing: border-box;
 }
 
-/* Selected text gets a wash of the accent */
 ::selection {
-  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  background: color-mix(in srgb, var(--orange) 30%, transparent);
 }
 
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-size: 17px;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -51,8 +37,27 @@ body {
 h1,
 h2,
 h3,
-p {
+p,
+ul {
   margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+h2 {
+  margin-bottom: 24px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 img {
@@ -61,10 +66,22 @@ img {
   height: auto;
 }
 
+/* Everything lines up to the same two edges */
+.width {
+  max-width: 75rem;
+  margin: 0 auto;
+  padding-inline: 16px;
+}
+
 /* Icons sit on the text's centerline and take its color */
 .icon {
-  width: 1em;
-  height: 1em;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.dots {
+  display: block;
   flex: none;
 }
 
@@ -72,166 +89,34 @@ img {
 
 a {
   color: inherit;
-  text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
-  text-decoration-color: var(--line-strong);
-  transition: text-decoration-color 150ms ease, color 150ms ease, background-color 150ms ease,
-    border-color 150ms ease;
 }
 
 a:hover {
-  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
-
-/* Nav: frosted bar that content blurs under, no divider */
-
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--glass);
-  backdrop-filter: saturate(180%) blur(24px);
-}
-
-.nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  max-width: 68rem;
-  height: 56px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
-
-.wordmark {
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-}
-
-.nav-links {
-  display: flex;
-  gap: 4px;
-}
-
-.nav-links a {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  color: var(--quiet);
-}
-
-.nav-links a:hover {
-  color: var(--ink);
-  background: var(--plate);
-}
-
-/* Words in the nav behave like its icons, just wider; the page you're in keeps its hover look */
-.nav-links a.nav-word {
-  width: auto;
-  padding: 0 12px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.nav-links a.nav-word[aria-current="page"] {
-  color: var(--ink);
-  background: var(--plate);
-}
-
-/* A little more room between the words and the icons */
-.nav-links a.nav-word + a:not(.nav-word) {
-  margin-left: 8px;
-}
-
-/* On small phones the words win the room, and X and YouTube wait in the footer */
-@media (max-width: 440px) {
-  .nav-links a.social {
-    display: none;
-  }
-}
-
-main {
-  max-width: 68rem;
-  margin: 0 auto;
-  padding: 72px 16px 96px;
-}
-
-/* Intro */
-
-.intro {
-  margin-bottom: 96px;
-  animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-.portrait-photo {
-  width: 80px;
-  aspect-ratio: 1;
-  border-radius: 24px;
-  object-fit: cover;
-  box-shadow: 0 0 0 1px var(--line);
-}
-
-/* Apple-style statement: the first sentence in ink, the rest settles into gray */
-h1 {
-  max-width: 17em;
-  margin-top: 32px;
-  font-size: clamp(2.25rem, 6vw, 4rem);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
-}
-
-h1 span {
-  color: var(--quiet);
-}
-
-.bio {
-  max-width: 36em;
-  margin-top: 28px;
-  color: var(--quiet);
-  font-size: 1.0625rem;
-}
-
-.bio + .bio {
-  margin-top: 16px;
-}
-
-.section-title {
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
-  color: var(--quiet);
-  font-size: 0.9375rem;
-  font-weight: 500;
-}
-
-/* Buttons */
 
 .button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 44px;
-  padding: 0 20px;
+  min-height: 48px;
+  padding: 8px 24px;
   border: 1px solid var(--ink);
   border-radius: 12px;
   background: var(--ink);
-  color: var(--on-ink);
-  font-size: 0.9375rem;
+  color: var(--paper);
   font-weight: 500;
+  line-height: 1.4;
   text-decoration: none;
+  transition: opacity 150ms ease;
 }
 
 .button:hover {
@@ -239,235 +124,361 @@ h1 span {
 }
 
 .button.secondary {
-  border-color: var(--line-strong);
   background: transparent;
-  color: var(--ink);
-}
-
-.button.secondary:hover {
-  opacity: 1;
-  border-color: var(--ink);
-}
-
-/* Projects */
-
-/* Each project brings its own accent, in place of the site's, for the touches inside its card */
-.project {
-  --accent: var(--accent-light);
-}
-
-@media (prefers-color-scheme: dark) {
-  .project {
-    --accent: var(--accent-dark);
-  }
-}
-
-/* A project's buttons are filled with the project's color */
-.project .button:not(.secondary) {
-  border-color: var(--accent);
-  background: var(--accent);
-}
-
-.project {
-  display: grid;
-  gap: 28px;
-  padding: 48px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.plate {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
-}
-
-/* A plate that links to a project's own page */
-a.plate img {
-  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-a.plate:hover img {
-  transform: scale(1.015);
-}
-
-.plate img {
-  max-height: 100%;
-  border-radius: 14px;
-  box-shadow: 0 0 0 1px var(--line), 0 2px 4px rgb(0 0 0 / 0.04), 0 16px 40px -8px rgb(0 0 0 / 0.18);
-}
-
-/* Images of any shape sit centered in the plate */
-.plate img {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 100%;
-}
-
-/* Phone screenshots get phone-like corners */
-.plate img.portrait {
-  border-radius: 24px;
-}
-
-/* An app's icon sits to the left of its name */
-.project-icon {
-  width: 44px;
-  aspect-ratio: 1;
-  border-radius: 10px;
-  box-shadow: 0 0 0 1px var(--line), 0 4px 12px -4px rgb(0 0 0 / 0.2);
-}
-
-.details h3 {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-}
-
-/* A project's name links to its own section, for sharing; a # shows on hover */
-
-.project {
-  scroll-margin-top: 56px;
-}
-
-.anchor {
-  text-decoration: none;
-}
-
-.anchor::after {
-  content: "#";
-  margin-left: 0.3em;
-  color: var(--quiet);
-  opacity: 0;
-  transition: opacity 150ms ease;
-}
-
-/* A name that links to the project's own page shows an arrow instead, always, so you can tell it's a link */
-.anchor.page::after {
-  content: "→";
-  opacity: 1;
-}
-
-.anchor:hover::after,
-.anchor:focus-visible::after {
-  opacity: 1;
-  color: var(--accent);
-}
-
-.details > p {
-  max-width: 30em;
-  margin-top: 12px;
-  color: var(--quiet);
+  color: inherit;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  margin-top: 28px;
+  gap: 16px;
 }
 
-.note {
-  margin-top: 12px;
-  color: var(--quiet);
-  font-size: 0.8125rem;
-}
-
-/* A project's own page */
-
-.showcase .section-title {
+/* What a project runs on */
+.where {
   display: flex;
   align-items: center;
   gap: 8px;
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
-.app-icon {
-  width: 80px;
-  aspect-ratio: 1;
-  border-radius: 18px;
-  box-shadow: 0 0 0 1px var(--line), 0 8px 24px -8px rgb(0 0 0 / 0.2);
+.note {
+  font-size: 0.875rem;
 }
 
-.showcase {
-  margin-top: 96px;
-  scroll-margin-top: 56px;
+/* The orange block every page opens with */
+
+.top {
+  background: var(--orange);
+  color: var(--on-orange);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.wordmark img {
+  width: 44px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+}
+
+.nav-links {
+  display: flex;
+  gap: 8px;
+  margin-right: -8px;
+}
+
+.nav-links a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  text-decoration: none;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  text-decoration: underline;
+}
+
+.hero {
+  display: grid;
+  grid-template: "title" "about" "actions" / minmax(0, 1fr);
+  gap: 24px;
+  padding: 16px 0 40px;
+}
+
+.hero-title {
+  grid-area: title;
+}
+
+.hero h1 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 15ch;
+  font-size: clamp(2rem, 4.6vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+/* Beside a symbol the name keeps the width it would have had alone */
+.hero h1:has(.dots) {
+  max-width: none;
+}
+
+.hero h1 .dots {
+  width: 1em;
+  height: 1em;
+}
+
+.hero-title > p {
+  max-width: 30ch;
+  margin-top: 16px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.hero-title .dates {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.hero .bio {
+  display: grid;
+  grid-area: about;
+  gap: 16px;
+  align-content: start;
+  max-width: 60ch;
+}
+
+.hero .actions {
+  grid-area: actions;
+  align-self: start;
+}
+
+.hero .button {
+  border-color: var(--on-orange);
+}
+
+.hero .button:not(.secondary) {
+  background: var(--on-orange);
+}
+
+/* A line to copy, like /job's install prompt */
+.snippet {
+  padding: 16px;
+  border: 1px solid var(--on-orange);
+  border-radius: 12px;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+/* Sections */
+
+main {
+  padding-block: 64px 56px;
+}
+
+section + section {
+  margin-top: 80px;
+}
+
+section[id] {
+  scroll-margin-top: 24px;
+}
+
+.lead {
+  margin-bottom: 24px;
+}
+
+/* The one frame every screenshot sits in */
+.frame {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  background: var(--plate);
+  /* Drawn over the picture, so its edge shows on white screenshots too */
+  position: relative;
+}
+
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(0 0 0 / 0.14);
+  border-radius: inherit;
+}
+
+.frame img {
+  max-width: none;
+}
+
+/* The homepage's projects: rows, and the open one's details */
+
+.project-list {
+  border-top: 1px solid var(--line);
+}
+
+.project-list > li {
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 24px;
+}
+
+.project-list > li[data-open="true"] {
+  background: var(--plate);
+}
+
+.project-list button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: 60px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.project-list button:hover {
+  background: var(--plate);
+}
+
+.project-list button:focus-visible {
+  outline-offset: -2px;
+}
+
+.project-list button .dots {
+  width: 28px;
+  height: 28px;
+}
+
+.project-name {
+  flex: 1;
+}
+
+.project-where {
+  display: none;
+  color: var(--quiet);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.project-chevron {
+  color: var(--quiet);
+  transition: transform 150ms ease;
+}
+
+.project-details {
+  display: none;
+}
+
+[data-open="true"] > .project-details {
+  display: grid;
+  gap: 16px;
+  padding: 0 16px 16px;
+}
+
+.project-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.project-foot .where {
+  color: var(--quiet);
+}
+
+/* A project's page */
+
+.shots {
+  display: grid;
+  gap: 40px 48px;
+}
+
+.shots .frame {
+  margin-bottom: 24px;
+}
+
+.shots p,
+.features p {
+  margin-top: 8px;
+  color: var(--quiet);
 }
 
 .features {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-  gap: 28px 48px;
-  margin: 28px 0 0;
-  padding: 0;
-  list-style: none;
+  gap: 16px;
 }
 
-/* A small line icon on a soft tile, above each standout feature's name */
-.feature-icon {
-  display: block;
-  box-sizing: content-box;
-  width: 20px;
-  height: 20px;
-  margin-bottom: 14px;
-  padding: 10px;
-  border-radius: 12px;
+.features li {
+  padding: 24px;
+  border-radius: 16px;
   background: var(--plate);
-  color: var(--ink);
 }
 
-.features h3 {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+.features .dots {
+  margin-bottom: 16px;
 }
 
-.features p {
-  margin-top: 4px;
-  color: var(--quiet);
-  font-size: 0.9375rem;
-}
-
-.more-features-title {
-  margin-top: 48px;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.more-features {
-  columns: 14rem;
+.more {
+  display: grid;
   column-gap: 48px;
-  margin: 8px 0 0;
-  padding: 0;
-  list-style: none;
+}
+
+.more li {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.4;
+}
+
+.more li:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.more + .note {
+  max-width: 80ch;
+  margin-top: 24px;
   color: var(--quiet);
-  font-size: 0.875rem;
-  line-height: 1.9;
 }
 
-.showcase-text {
-  margin-top: 28px;
-}
-
-.showcase-text > p {
-  max-width: 34em;
+.next {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
   color: var(--quiet);
+  text-decoration: none;
+  transition: background 150ms ease;
 }
 
-.stage {
-  margin-top: 48px;
+.next:hover {
+  background: var(--plate);
 }
 
-.stage img {
-  margin: 0 auto;
-  box-shadow: 0 0 0 1px var(--line), 0 2px 4px rgb(0 0 0 / 0.04), 0 24px 56px -12px rgb(0 0 0 / 0.22);
+.next span {
+  flex: 1;
+}
+
+.next strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.next .icon {
+  color: var(--ink);
 }
 
 /* An embedded video, kept to its own shape at any width */
@@ -476,213 +487,60 @@ a.plate:hover img {
   width: 100%;
   aspect-ratio: 16 / 9;
   border: 0;
-  border-radius: 12px;
-  box-shadow: 0 0 0 1px var(--line), 0 2px 4px rgb(0 0 0 / 0.04), 0 24px 56px -12px rgb(0 0 0 / 0.22);
+  border-radius: 16px;
 }
 
-.stage .mac {
-  border-radius: 12px;
-}
+/* Blog */
 
-/* A line to copy, like /job's install prompt */
-.snippet {
-  max-width: 44em;
-  margin-top: 28px;
-  padding: 16px 20px;
-  border-radius: 12px;
-  background: var(--plate);
-  font: 0.875rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
-  overflow-wrap: anywhere;
-}
-
-/* Screenshots get the rounded corners of the device they came from */
-.stage .phone {
-  border-radius: 12% / 5.5%;
-}
-
-.stage .tablet {
-  border-radius: 3% / 2.2%;
-}
-
-/* One screenshot at a time, each a full-width slide in a row that snaps into place */
-.gallery {
-  --shot-height: 34rem;
-}
-
-/* Phone and tablet screenshots stay small, about the size of the devices themselves */
-.gallery.devices {
-  --shot-height: 28rem;
-}
-
-.gallery-track {
-  display: flex;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  align-items: center;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.gallery-track::-webkit-scrollbar {
-  display: none;
-}
-
-.gallery-track:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 4px;
-  border-radius: 8px;
-}
-
-/* Room around each screenshot for its shadow, which the scrolling row would otherwise cut off */
-.gallery-slide {
-  flex: 0 0 100%;
-  padding: 16px 0 56px;
-  scroll-snap-align: center;
-}
-
-/* As wide as the shot can be at the gallery's height, or the column's width when that's narrower,
-   so the whole screenshot always shows; --ratio is its width over its height */
-.stage .gallery-slide img {
-  width: min(100%, var(--shot-height) * var(--ratio));
-}
-
-.gallery-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-}
-
-.gallery-controls > button {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 1.125rem;
-  cursor: pointer;
-  transition: opacity 150ms, border-color 150ms;
-}
-
-.gallery-controls > button:hover:not(:disabled) {
-  border-color: var(--ink);
-}
-
-.gallery-controls > button:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-
-/* The dots are small but their buttons are big enough to tap */
-.gallery-dots {
-  display: flex;
-}
-
-.gallery-dots button {
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.gallery-dots button::after {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--line-strong);
-  transition: width 200ms, background 200ms;
-}
-
-.gallery-dots button[aria-current="true"]::after {
-  width: 16px;
-  background: var(--ink);
-}
-
-/* Blog: a list of posts, then each post as a column of prose at a reading width */
-
-.post-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.post-list a {
+.post-card {
   display: block;
-  padding: 32px 0;
-  border-bottom: 1px solid var(--line);
+  height: 100%;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--plate);
   text-decoration: none;
 }
 
-.post-list time,
-.post-meta {
+.post-card time {
   color: var(--quiet);
   font-size: 0.875rem;
 }
 
-.post-list h3 {
-  margin-top: 6px;
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.025em;
+.post-card h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
 }
 
-.post-list a:hover h3 {
+.post-card:hover h3 {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
 }
 
-.post-list p {
-  max-width: 36em;
-  margin-top: 8px;
-  color: var(--quiet);
-}
-
+/* A post is one column at a reading width */
 .post {
-  max-width: 38rem;
+  max-width: 68ch;
   margin: 0 auto;
-}
-
-.post .intro {
-  margin-bottom: 56px;
-}
-
-.post h1 {
-  margin-top: 16px;
-  font-size: clamp(2.25rem, 6vw, 3.25rem);
 }
 
 .post > p,
 .post > blockquote {
-  margin: 0 0 20px;
+  margin: 0 0 24px;
 }
 
 .post > h2 {
   margin: 56px 0 16px;
-  font-size: 1.375rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
 }
 
 /* Faizi's own words, set apart from the telling */
 .post > blockquote {
-  padding-left: 20px;
-  border-left: 2px solid var(--ink);
-  font-size: 1.125rem;
-  line-height: 1.5;
-}
-
-.post > .video {
-  margin-top: 28px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--plate);
+  font-weight: 500;
 }
 
 .post > .actions {
@@ -694,75 +552,130 @@ a.plate:hover img {
 .footer {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  max-width: 68rem;
-  margin: 0 auto;
-  padding: 0 16px 48px;
+  gap: 0 24px;
+  padding-block: 24px;
   color: var(--quiet);
   font-size: 0.875rem;
 }
 
 .footer-links {
   display: flex;
-  gap: 20px;
+  gap: 24px;
 }
 
 .footer-links a {
+  display: flex;
+  align-items: center;
+  height: 44px;
   text-decoration: none;
 }
 
 .footer-links a:hover {
-  color: var(--ink);
+  text-decoration: underline;
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
+/* On small phones X and YouTube wait in the footer */
+@media (max-width: 440px) {
+  .nav-links .social {
+    display: none;
   }
 }
 
+/* Room for tiles side by side */
+@media (min-width: 640px) {
+  .features {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 24px;
+  }
+
+  .shots,
+  .more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shots {
+    column-gap: 24px;
+  }
+
+  .more li:nth-child(2) {
+    border-top: 1px solid var(--line);
+  }
+
+  /* An odd one at the end takes the whole row, so the lines still meet */
+  .more li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Room for the page's two columns */
 @media (min-width: 880px) {
-  .nav-inner {
-    padding: 0 48px;
+  .width {
+    padding-inline: 24px;
   }
 
-  main {
-    padding: 120px 48px 128px;
+  .hero {
+    grid-template: "title about" auto "actions about" 1fr / minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 48px;
+    padding: 32px 0 56px;
   }
 
-  .intro {
-    margin-bottom: 112px;
+  .shots {
+    column-gap: 48px;
   }
 
-  .showcase {
-    margin-top: 128px;
+  /* The open project's details fill the other column, level with the top of the list */
+  .project-list {
+    position: relative;
+    width: calc(50% - 24px);
   }
 
-  .stage {
-    margin-top: 64px;
+  [data-open="true"] > .project-details {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 48px);
+    width: 100%;
+    gap: 24px;
+    padding: 0;
   }
 
-
-  .project {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 64px;
+  .project-details {
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    padding: 64px 0;
   }
 
-  .footer {
-    padding: 0 48px 56px;
+  .project-details .frame {
+    grid-column: 1 / -1;
+  }
+
+  .project-where {
+    display: block;
+  }
+
+  .project-chevron,
+  .project-foot .where {
+    display: none;
+  }
+}
+
+/* On a phone the open row can be folded away, and its arrow turns to say so */
+@media (max-width: 879px) {
+  [data-open="true"][data-folded="false"] .project-chevron {
+    transform: rotate(180deg);
+  }
+
+  .project-list > li[data-folded="true"] {
+    background: none;
+  }
+
+  [data-folded="true"] > .project-details {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  a {
-    transition: none;
-  }
-
-  .intro {
-    animation: none;
+  * {
+    transition: none !important;
   }
 }

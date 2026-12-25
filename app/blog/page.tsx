@@ -1,43 +1,45 @@
 import type { Metadata } from "next";
-import { Footer, Nav } from "../site";
+import { ArrowRightIcon } from "../icons";
+import { pageMetadata } from "../metadata";
+import { Footer, Top } from "../site";
+import { Section } from "../ui";
 import { formatDate, posts } from "./posts";
 
-const description = "Claude interviews me about the things I build, then writes up what I said.";
-
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Blog — Faizi Fifita",
-  description,
-  openGraph: { title: "Blog — Faizi Fifita", description, url: "/blog", siteName: "Faizi Fifita", type: "website" },
-};
+  description: "Claude interviews me about the things I build, then writes up what I said.",
+  url: "/blog",
+});
 
 export default function BlogPage() {
   return (
     <>
-      <Nav section="blog" />
-      <main>
-        <header className="intro">
-          <h1>
-            Blog. <span>Interviews about what I build.</span>
-          </h1>
-          <p className="bio">
-            For each piece, Claude interviews me about one of my projects, then writes it up.
-            The quotes are mine, and the questions and the writing are Claude's.
-          </p>
-        </header>
+      <Top section="blog" title="Blog" tagline="Interviews about what I build.">
+        <p>
+          For each piece, Claude interviews me about one of my projects, then writes it up. The quotes are mine, and the
+          questions and the writing are Claude's.
+        </p>
+      </Top>
 
-        <h2 className="section-title">Posts</h2>
-        <ul className="post-list">
-          {posts.map((post) => (
-            <li key={post.slug}>
-              <a href={`/blog/${post.slug}`}>
-                <time dateTime={post.date}>{formatDate(post.date)}</time>
-                <h3>{post.title}</h3>
-                <p>{post.description}</p>
-              </a>
-            </li>
-          ))}
-        </ul>
+      <main className="width">
+        <Section title="Posts">
+          <ul className="shots">
+            {posts.map((post) => (
+              <li key={post.slug}>
+                <a className="post-card" href={`/blog/${post.slug}`}>
+                  <time dateTime={post.date}>{formatDate(post.date)}</time>
+                  <h3>
+                    {post.title}
+                    <ArrowRightIcon className="icon" />
+                  </h3>
+                  <p>{post.description}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
       </main>
+
       <Footer />
     </>
   );

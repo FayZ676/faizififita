@@ -1,2 +1,2 @@
-// Where Bahá'í Apps lives, shared by the homepage and its own page
+// Where Bahá'í Apps lives, linked from its own page
 export const bahaiAppsUrl = "https://www.bahaiapps.com";

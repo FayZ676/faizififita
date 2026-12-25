@@ -1,102 +1,116 @@
-import type { ComponentType, ReactNode } from "react";
-import { Footer, Nav } from "./site";
+import type { ReactNode } from "react";
+import { Frame, type View } from "./frame";
+import { ArrowRightIcon } from "./icons";
+import { nextProject, project } from "./projects";
+import { Footer, Top } from "./site";
+import { Dots, type SymbolName } from "./symbols";
+import { Section, Where } from "./ui";
 
-// The pieces every product page is built from, so the layout changes here for all of them:
-// an intro with the icon and name, a showcase for each place it runs, then the features
+// The pieces every project's page is built from, so the layout changes here for all of them:
+// what it is, its screenshots with a feature each, a few more features, everything else in brief, then the next project
 
-type Icon = ComponentType<{ className?: string }>;
-
-export type Feature = { title: string; icon?: Icon; text: ReactNode };
-
-export function ProductPage({ children }: { children: ReactNode }) {
+export function ProductPage({
+  slug,
+  about,
+  actions,
+  children,
+}: {
+  slug: SymbolName;
+  about: ReactNode;
+  actions?: ReactNode;
+  children: ReactNode;
+}) {
+  const shown = project(slug);
+  const next = nextProject(slug);
   return (
     <>
-      <Nav />
-      <main>{children}</main>
+      <Top
+        title={shown.name}
+        tagline={shown.tagline}
+        symbol={slug}
+        actions={
+          <>
+            {actions}
+            <Where project={shown} />
+          </>
+        }
+      >
+        {about}
+      </Top>
+
+      <main className="width">
+        {children}
+        <Section title="Next project">
+          <a className="next" href={`/${next.slug}`}>
+            <Dots name={next.slug} color={next.color} />
+            <span>
+              <strong>{next.name}</strong>
+              {next.tagline}
+            </span>
+            <ArrowRightIcon className="icon" />
+          </a>
+        </Section>
+      </main>
+
       <Footer />
     </>
   );
 }
 
-export function Intro({
-  icon,
-  name,
-  tagline,
-  children,
-}: {
-  // Left out until the project has one
-  icon?: string;
-  name: string;
-  tagline: string;
-  children: ReactNode;
-}) {
+export type Shot = {
+  title: string;
+  text: ReactNode;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  view?: View;
+};
+
+// Screenshots two by two, each zoomed in on the feature named under it
+export function Shots({ title = "How it works", id, shots }: { title?: string; id?: string; shots: Shot[] }) {
   return (
-    <header className="intro">
-      {icon && <img className="app-icon" src={icon} alt={`${name}'s icon`} width={256} height={256} />}
-      <h1>
-        {name}. <span>{tagline}</span>
-      </h1>
-      {children}
-    </header>
+    <Section title={title} id={id}>
+      <ul className="shots">
+        {shots.map(({ title, text, ...image }) => (
+          <li key={title}>
+            <Frame {...image} />
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
 
-// The standouts, each with a line of its own, and everything else listed in brief under them
-export function Features({ features, more }: { features: Feature[]; more?: string[] }) {
+export type Feature = { title: string; symbol: SymbolName; text: ReactNode };
+
+export function Features({ title = "Good to know", features }: { title?: string; features: Feature[] }) {
   return (
-    <section className="showcase">
-      <h2 className="section-title">Features</h2>
+    <Section title={title}>
       <ul className="features">
         {features.map((feature) => (
           <li key={feature.title}>
-            {feature.icon && <feature.icon className="feature-icon" />}
+            <Dots name={feature.symbol} />
             <h3>{feature.title}</h3>
             <p>{feature.text}</p>
           </li>
         ))}
       </ul>
-      {more && (
-        <>
-          <h3 className="more-features-title">And also</h3>
-          <ul className="more-features">
-            {more.map((feature) => (
-              <li key={feature}>{feature}</li>
-            ))}
-          </ul>
-        </>
-      )}
-    </section>
+    </Section>
   );
 }
 
-export function Showcase({
-  title,
-  icon: Icon,
-  id,
-  children,
-}: {
-  title: string;
-  icon?: Icon;
-  id?: string;
-  children: ReactNode;
-}) {
+export function More({ features, note }: { features: string[]; note?: string }) {
   return (
-    <section className="showcase" id={id}>
-      <h2 className="section-title">
-        {Icon && <Icon className="icon" />}
-        {title}
-      </h2>
-      {children}
-    </section>
-  );
-}
-
-// A showcase's words, with the buttons and note that go under them
-export function ShowcaseText({ children, actions }: { children: ReactNode; actions?: ReactNode }) {
-  return (
-    <div className="showcase-text">
-      <p>{children}</p>
-      {actions}
-    </div>
+    <Section title="And also">
+      <ul className="more">
+        {features.map((feature) => (
+          <li key={feature}>{feature}</li>
+        ))}
+      </ul>
+      {note && <p className="note">{note}</p>}
+    </Section>
   );
 }

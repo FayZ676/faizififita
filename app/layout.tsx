@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Geist } from "next/font/google";
+import { Red_Hat_Mono } from "next/font/google";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"] });
+const mono = Red_Hat_Mono({ subsets: ["latin", "latin-ext"], style: ["normal", "italic"] });
 
 const description =
   "I'm Faizi Fifita, an AI engineer in Portland, Oregon. Apps and tools I've built: Micro Fit, Verses, Bahá'í Daily Trivia, Bahá'í Apps, Quill, Message Reminders, The Latest Times, and /job.";
@@ -17,9 +17,12 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
+// The site is light everywhere, with the browser's own bar in the orange the pages open with
+export const viewport: Viewport = { colorScheme: "light", themeColor: "#ff4a19" };
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={geist.className}>
+    <html lang="en" className={mono.className}>
       <body>
         {children}
         <Analytics />
