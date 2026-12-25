@@ -52,7 +52,7 @@ export async function shotPreview({
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%" }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 24, width: 496 }}>
         <Dots name={symbol} size={88} color={colors.orange} />
-        <div style={{ fontSize: 60, fontWeight: 600, lineHeight: 1.05, letterSpacing: -2.5 }}>{title}</div>
+        <div style={{ fontSize: 60, fontWeight: 500, lineHeight: 1.05, letterSpacing: -2.5 }}>{title}</div>
         <div style={{ fontSize: 28, lineHeight: 1.4 }}>{about}</div>
       </div>
       <div

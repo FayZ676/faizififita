@@ -17,7 +17,7 @@ export default async function Image() {
         <img src={photo} width={88} height={88} style={{ borderRadius: 44, border: "4px solid #ffffff" }} />
         Faizi Fifita
       </div>
-      <div style={{ fontSize: 96, fontWeight: 600, lineHeight: 1.05, letterSpacing: -4, width: 900 }}>
+      <div style={{ fontSize: 96, fontWeight: 500, lineHeight: 1.05, letterSpacing: -4, width: 900 }}>
         Building is my love language.
       </div>
       <div style={{ display: "flex", justifyContent: "space-between" }}>
