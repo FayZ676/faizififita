@@ -82,15 +82,6 @@ export function TerminalIcon(props: IconProps) {
   );
 }
 
-export function MailIcon(props: IconProps) {
-  return (
-    <Line {...props}>
-      <rect width="20" height="16" x="2" y="4" rx="2" />
-      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-    </Line>
-  );
-}
-
 export function ServerIcon(props: IconProps) {
   return (
     <Line {...props}>
@@ -98,16 +89,6 @@ export function ServerIcon(props: IconProps) {
       <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
       <line x1="6" x2="6.01" y1="6" y2="6" />
       <line x1="6" x2="6.01" y1="18" y2="18" />
-    </Line>
-  );
-}
-
-export function SpeechIcon(props: IconProps) {
-  return (
-    <Line {...props}>
-      <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-      <path d="M8 8h8" />
-      <path d="M8 12h5" />
     </Line>
   );
 }

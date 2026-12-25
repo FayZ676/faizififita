@@ -1,5 +1,3 @@
-import { ContactLink } from "./contact";
-import { MailIcon } from "./icons";
 import { ProjectList } from "./project-list";
 import { Footer, Top } from "./site";
 import { Section } from "./ui";
@@ -7,13 +5,7 @@ import { Section } from "./ui";
 export default function Home() {
   return (
     <>
-      <Top
-        actions={
-          <ContactLink className="button" icon={<MailIcon className="icon" />}>
-            Email me
-          </ContactLink>
-        }
-      >
+      <Top>
         <p>
           Software engineer, husband, and dad of two boys. My day job is building AI tools for banking and finance.
           Outside of work I build things to make my life and the lives of the people I care about a little better.

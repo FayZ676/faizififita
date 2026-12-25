@@ -190,6 +190,7 @@ button:focus-visible {
   display: flex;
   align-items: center;
   gap: 12px;
+  white-space: nowrap;
   text-decoration: none;
 }
 
@@ -201,18 +202,14 @@ button:focus-visible {
 
 .nav-links {
   display: flex;
-  gap: 8px;
-  margin-right: -8px;
+  gap: 16px;
 }
 
 .nav-links a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+  display: grid;
+  place-items: center;
   min-width: 44px;
   height: 44px;
-  padding: 0 8px;
   text-decoration: none;
 }
 

@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { ContactLink } from "./contact";
-import { SpeechIcon } from "./icons";
 import { ProjectIcon } from "./project-icon";
 import type { Project } from "./projects";
 import { Dots, type SymbolName } from "./symbols";
@@ -39,9 +38,9 @@ export function Top({
           {title ? wordmark : <h1>{wordmark}</h1>}
           <div className="nav-links">
             <a href="/blog" aria-current={section === "blog" ? "page" : undefined}>
-              <SpeechIcon className="icon" />
               Blog
             </a>
+            <ContactLink>Email</ContactLink>
           </div>
         </nav>
         <div className="hero">
