@@ -1,13 +1,7 @@
 import type { ReactNode } from "react";
 import { ContactLink } from "./contact";
-import { XIcon, YouTubeIcon } from "./icons";
 import { ProjectIcon } from "./project-icon";
 import type { Project } from "./projects";
-
-const social = [
-  { label: "X", href: "https://x.com/faizif5a", icon: XIcon },
-  { label: "YouTube", href: "https://www.youtube.com/@faizif5a", icon: YouTubeIcon },
-];
 
 // The pale peach block every page opens with: Faizi's name and photo and the links, then the page's title, what it's about
 // and anything to do there. `section` marks the part of the site you're in
@@ -38,11 +32,6 @@ export function Top({
             <a href="/blog" aria-current={section === "blog" ? "page" : undefined}>
               Blog
             </a>
-            {social.map((link) => (
-              <a key={link.label} className="social" href={link.href} aria-label={link.label}>
-                <link.icon className="icon" />
-              </a>
-            ))}
           </div>
         </nav>
         <div className="hero">
@@ -68,11 +57,6 @@ export function Footer() {
       <p className="footer-links">
         <a href="/blog">Blog</a>
         <ContactLink>Email</ContactLink>
-        {social.map((link) => (
-          <a key={link.label} href={link.href}>
-            {link.label}
-          </a>
-        ))}
       </p>
     </footer>
   );

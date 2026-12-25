@@ -553,13 +553,6 @@ section[id] {
   text-decoration: underline;
 }
 
-/* On small phones X and YouTube wait in the footer */
-@media (max-width: 440px) {
-  .nav-links .social {
-    display: none;
-  }
-}
-
 /* Room for tiles side by side */
 @media (min-width: 640px) {
   .project-list a {
