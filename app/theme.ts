@@ -28,8 +28,8 @@ const text = {
   small: "0.875rem",
   body: "1rem",
   // Section headings, the names of things, introductions and posts. Color and weight tell them apart
-  large: "1.125rem",
-  title: "clamp(2rem, 4.6vw, 3.5rem)",
+  large: "1.1875rem",
+  title: "clamp(2rem, 4.6vw, 3rem)",
 };
 
 // Heaviest is the name of a thing: a project, a feature, a post, Faizi. It's what your eye should land on first
@@ -60,7 +60,7 @@ const corner = {
 
 const size = {
   // Close enough that the whole width is a comfortable line to read
-  page: "48rem",
+  page: "44rem",
   // Faizi's photo, project icons and symbols
   mark: "44px",
   // The least a finger can reliably hit

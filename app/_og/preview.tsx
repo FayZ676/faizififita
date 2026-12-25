@@ -13,10 +13,16 @@ const frame = { width: 512, height: 384 };
 
 // A title as the pages set theirs, at a preview's size
 export function ogTitle(fontSize: number) {
-  return { fontSize, fontWeight: Number(weight.heading), lineHeight: 1.05, letterSpacing: fontSize * titleTracking };
+  return {
+    fontFamily: "Red Hat Mono",
+    fontSize,
+    fontWeight: Number(weight.heading),
+    lineHeight: 1.05,
+    letterSpacing: fontSize * titleTracking,
+  };
 }
 
-// Every link preview opens as the pages do, in pale peach and the site's font
+// Every link preview opens as the pages do, in pale peach and the site's fonts
 export async function preview(children: ReactNode) {
   return new ImageResponse(
     <div
@@ -28,7 +34,7 @@ export async function preview(children: ReactNode) {
         padding: "0 72px",
         background: colors.peach,
         color: colors.onOrange,
-        fontFamily: "Red Hat Mono",
+        fontFamily: "Red Hat Text",
       }}
     >
       {children}
@@ -66,7 +72,7 @@ export async function shotPreview({
       <div style={{ display: "flex", flexDirection: "column", gap: 24, width: 496 }}>
         <PreviewIcon project={project(slug)} size={88} />
         <div style={ogTitle(60)}>{title}</div>
-        <div style={{ fontSize: 28, lineHeight: 1.4 }}>{about}</div>
+        <div style={{ fontSize: 30, lineHeight: 1.4 }}>{about}</div>
       </div>
       <div
         style={{

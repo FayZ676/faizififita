@@ -13,14 +13,14 @@ export async function ogAsset(name: string) {
 
 const font = (file: string) => readFile(join(process.cwd(), "app/_og", file));
 
-// next/og can't read the site's own web font, so the previews carry copies of the two weights they use
+// next/og can't read the site's own web fonts, so the previews carry copies: Mono for titles, Text for sentences
 export async function ogOptions() {
-  const [regular, medium] = await Promise.all([font("RedHatMono-Regular.ttf"), font("RedHatMono-Medium.ttf")]);
+  const [mono, sentences] = await Promise.all([font("RedHatMono-Medium.ttf"), font("RedHatText-Regular.ttf")]);
   return {
     ...size,
     fonts: [
-      { name: "Red Hat Mono", data: regular, weight: 400 as const },
-      { name: "Red Hat Mono", data: medium, weight: 500 as const },
+      { name: "Red Hat Mono", data: mono, weight: 500 as const },
+      { name: "Red Hat Text", data: sentences, weight: 400 as const },
     ],
   };
 }
